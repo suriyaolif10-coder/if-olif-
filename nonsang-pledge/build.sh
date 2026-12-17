@@ -4,6 +4,8 @@
 # SIGN1/SIGN2: leaders signing (4.3 s / 8.6 s), GROUP: holding the signed pledges (7.7 s),
 # PLEDGE: the whole village reciting the pledge with the banners (2:35).
 set -euo pipefail
+# MUSIC=0 bash build.sh ...  -> no music bed: every clip keeps its own sound at full level
+MUSIC="${MUSIC:-1}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 S1="$1"; S2="$2"; GRP="$3"; PLG="$4"; W="$5"; OUT="$6"
 mkdir -p "$W"
@@ -15,6 +17,7 @@ ENC=(-c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 -c:a aac -b:a 19
 seg() {
   local name=$1 src=$2 ss=$3 dur=$4 ov=$5 oin=$6 oout=$7 gain=$8
   local fo; fo=$(echo "$dur - $oout" | bc -l)
+  [ "$MUSIC" = "0" ] && gain=1.0
   ffmpeg -v error -y -ss "$ss" -t "$dur" -i "$src" -loop 1 -t "$dur" -i "$W/ov/$ov.png" -filter_complex \
     "[0:v]$VF[v];[1:v]format=rgba,fade=in:st=$oin:d=0.4:alpha=1,fade=out:st=$fo:d=0.3:alpha=1[o];[v][o]overlay=0:0:shortest=1,format=yuv420p[vv];[0:a]aresample=48000,volume=$gain,apad,atrim=0:$dur[a]" \
     -map "[vv]" -map "[a]" -t "$dur" "${ENC[@]}" "$W/$name.mp4"
@@ -34,6 +37,10 @@ ffmpeg -v error -y -loop 1 -t 4.5 -i "$W/last.png" -loop 1 -t 4.5 -i "$W/ov/end.
 printf "file '%s'\n" "$W"/A.mp4 "$W"/B.mp4 "$W"/C.mp4 "$W"/D.mp4 "$W"/E.mp4 "$W"/F.mp4 "$W"/G.mp4 > "$W/list.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -c copy "$W/cut.mp4"
 TOTAL=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/cut.mp4")
+if [ "$MUSIC" = "0" ]; then
+  ffmpeg -v error -y -i "$W/cut.mp4" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT"
+  ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"; exit 0
+fi
 node "$HERE/music.js" "$W/music.wav" "$TOTAL" >/dev/null
 # music: full under the opening and the signing, ducked under the real pledge (E, F), back up for the end card
 E0=25.56; F1=53.56
