@@ -21,7 +21,7 @@ const pages = {
   title: `
     <div class="full" style="background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(5,20,60,.88) 75%);"></div>
     <div class="full" style="display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:90px; text-align:center; color:#fff;">
-      <div style="font: 600 40px 'Kanit'; background:#E8202A; padding: 6px 30px 10px; border-radius: 40px; margin-bottom: 18px;">สพอ.โนนสัง · 17 ธันวาคม 2569</div>
+      <div style="font: 600 40px 'Kanit'; background:#E8202A; padding: 6px 30px 10px; border-radius: 40px; margin-bottom: 18px;">สำนักงานพัฒนาชุมชนอำเภอโนนสัง · 17 ธันวาคม 2569</div>
       <div class="k" style="font-size: 78px; line-height: 1.2; text-shadow: 0 6px 24px rgba(0,0,0,.5);">ผนึกกำลังผู้นำชุมชนบ้านโคกกลาง</div>
       <div class="k" style="font-size: 64px; color:#FFC72C; line-height: 1.3; text-shadow: 0 4px 16px rgba(0,0,0,.5);">ร่วมแสดงพลังปฏิญาณตนไม่ยุ่งเกี่ยวกับยาเสพติด</div>
     </div>`,
