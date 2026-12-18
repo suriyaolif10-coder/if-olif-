@@ -42,10 +42,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 def halves(words):  # split a sung phrase into two screen lines of about equal width, at a space
-    if len(words) < 2 or cells(' '.join(words)) <= 9: return [words]
+    if len(words) < 2 or cells(''.join(words)) <= 9: return [words]
     tot = sum(cells(w) for w in words); acc = 0; best = (1e9, 1)
     for k in range(1, len(words)):
-        acc += cells(words[k - 1]); best = min(best, (abs(acc - tot / 2), k))
+        acc += cells(words[k - 1]); best = min(best, (abs(acc - tot / 2) - (2 if not words[k - 1].strip() else 0), k))
     return [words[:best[1]], words[best[1]:]]
 
 ev = []
@@ -56,14 +56,18 @@ for i in range(n):  # one sung phrase per screen: first half upper-left, second 
     if i > 0: show = max(show, spans[i - 1][1] + 0.15)
     end = b + 0.5
     if i + 1 < n: end = min(end, spans[i + 1][0] - 1.0 if spans[i + 1][0] - 1.0 > b else b + 0.1)
-    parts = halves([w for w in lines[i].split(' ') if w])
+    toks = [w for w in lines[i].split('\t') if w] if '\t' in lines[i] else [w for w in lines[i].replace(' ', ' \t \t').split('\t') if w]
+    parts = halves(toks)
     tot = sum(cells(w) for part in parts for w in part) or 1
     t = a
     for slot, part in enumerate(parts):
         dur = (b - a) * sum(cells(w) for w in part) / tot
         lead = max(0, int((t - show) * 100))
-        body = ''.join(f'{{\\kf{max(1, round(dur * 100 * cells(w) / max(1, sum(cells(x) for x in part))))}}}{w} ' for w in part).strip()
-        text = ' '.join(part)
+        part = [w for w in part]
+        while part and not part[0].strip(): part.pop(0)
+        while part and not part[-1].strip(): part.pop()
+        body = ''.join(f'{{\\kf{max(1, round(dur * 100 * cells(w) / max(1, sum(cells(x) for x in part))))}}}{w}' if w.strip() else w for w in part)
+        text = ''.join(part).strip()
         pos = f'\\an1\\pos({round(W * 0.04)},{y1})' if slot == 0 else f'\\an3\\pos({round(W * 0.96)},{y2})'
         if len(parts) == 1: pos = f'\\an2\\pos({W // 2},{round((y1 + y2) / 2)})'
         ev.append(f'Dialogue: {slot},{ts(show)},{ts(end)},K,,0,0,0,,{{{pos}\\fs{size_for(text)}\\fad(200,150)}}{{\\k{lead}}}{body}')
