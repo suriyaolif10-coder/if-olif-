@@ -27,6 +27,16 @@ function darken(x, k, col = '#2a3140') { if (k <= 0) return; x.save(); x.globalC
 function warmth(x, k) { if (k <= 0) return; x.save(); x.globalCompositeOperation = 'soft-light'; x.globalAlpha = clamp(k); x.fillStyle = '#d9a35a'; x.fillRect(0, 0, 1920, 1080); x.restore(); }
 function glowAt(x, px, py, r, k, col = '255,214,140') { if (k <= 0) return; x.save(); x.globalCompositeOperation = 'screen'; const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(${col},${.5 * k})`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); x.restore(); }
 
+// an old photo print (real archival photograph) lying on the desk: cream border, shadow, two bits of tape
+function photoPrint(x, key, cx, cy, h, rot = 0, k = 1) {
+  const im = globalThis.PHOTOS?.[key]; if (!im || k <= 0) return; const w = h * im.width / im.height, b = h * .045;
+  x.save(); x.translate(cx, cy); x.rotate(rot); const sc = .7 + .3 * back(clamp(k), 1.6); x.scale(sc, sc); x.globalAlpha = clamp(k * 3);
+  x.fillStyle = 'rgba(25,18,10,.4)'; x.fillRect(-w / 2 - b + 12, -h / 2 - b + 16, w + 2 * b, h + 2 * b);
+  rect(x, -w / 2 - b, -h / 2 - b, w + 2 * b, h + 2 * b, '#ece5d2', { w: 2.2 });
+  x.drawImage(im, -w / 2, -h / 2, w, h); line(x, rectPts(-w / 2, -h / 2, w, h), { w: 1.6, alpha: .6, close: true, double: false });
+  for (const sx of [-1, 1]) { x.save(); x.translate(sx * w * .38, -h / 2 - b); x.rotate(sx * .5); x.fillStyle = 'rgba(214,200,160,.75)'; x.fillRect(-36, -12, 72, 24); x.restore(); }
+  x.restore();
+}
 // ——— shared rooms ———
 function frameOnWall(x, cx, cy, w, h, o = {}) { rect(x, cx - w / 2, cy - h / 2, w, h, PAL.gold, { w: 3 }); rect(x, cx - w / 2 + 14, cy - h / 2 + 14, w - 28, h - 28, o.inner || '#9a9682', { w: 2 }); if (o.land) { line(x, [[cx - w / 2 + 20, cy + 10], [cx - w * .1, cy - h * .15], [cx + w * .1, cy + 4], [cx + w / 2 - 20, cy - h * .1]], { w: 2, alpha: .6 }); } }
 function pottedPalm(x, cx, gy, s = 1) { palm(x, cx, gy - 70 * s, 260 * s, { col: PAL.greenD }); shape(x, [[cx - 44 * s, gy - 80 * s], [cx + 44 * s, gy - 80 * s], [cx + 34 * s, gy], [cx - 34 * s, gy]], '#8a6e55', { w: 2.6 }); hatch(x, [[cx - 44 * s, gy - 80 * s], [cx + 44 * s, gy - 80 * s], [cx + 34 * s, gy], [cx - 34 * s, gy]], { gap: 7, alpha: .2 }); }
@@ -274,7 +284,10 @@ export const s06crib = E => nursery(E, { baby: false, cand: false, dark: t => .4
   stk: [st('ยังไม่มีทายาท', E.P(9) + 3.4, 1500, 180), st('ความหวังจะมาจากที่ใด?', E.P(10) + 1.2, 1500, 270, { big: true })] });
 
 // ════════ S07 · the fourth: queen, then the hope fails ════════
-export const s07sil = E => silShot(E, { n: 4, stk: [st('คุณประไพ สุจริตกุล', E.P(0) + .5, 400, 230), st('น้องสาวของพระสุจริตสุดา', E.P(1) + .3, 400, 320), st('พระอินทราณี', E.P(3) + .1, 400, 420, { big: true })] });
+export const s07sil = E => deskInsert(E, { seed: 70,
+  draw: (x, t) => { photoPrint(x, 'p2', 700, 540, 700, -.04, seg(t, E.T0 + .1, E.T0 + .6)); for (let i = 0; i < 5; i++) shape(x, ellPts(1330 + i * 64, 900, 20, 20, 14), i === 3 ? '#c89a50' : i < 3 ? '#7a7064' : '#d2cab4', { w: 2.4 }); },
+  cam: push(E, [880, 540, 1.0], [860, 530, 1.06]),
+  stk: [big('หญิงคนที่ 4', E.T0 + .35, { x: 1460, y: 200 }), st('คุณประไพ สุจริตกุล', E.P(0) + .5, 1460, 320), st('น้องสาวของพระสุจริตสุดา', E.P(1) + .3, 1460, 410), st('พระอินทราณี', E.P(3) + .1, 1460, 510, { big: true })] });
 export const s07news = E => nursery(E, { baby: false, flame: t => ss(seg(t, E.H.hope - .3, E.H.hope + .5)), warm: t => .4 * ss(seg(t, E.H.hope, E.H.hope + 2)), dark: t => .45 - .25 * ss(seg(t, E.H.hope, E.H.hope + 2)),
   stk: [st('ข่าวการทรงพระครรภ์', E.P(4) + .5, 1500, 180), st('ความหวังกลับมาอีกครั้ง', E.P(5) + 1, 1500, 270, { big: true })] });
 const queenPaper = (s = 1) => x => decree(x, 620, 800, 'ประกาศ', ['สถาปนา', 'สมเด็จพระนางเจ้าอินทรศักดิศจี', 'พระบรมราชินี'], { rows: 5, seal: s });
@@ -326,7 +339,11 @@ export const s10book = E => {
 };
 export const s10five = E => ({ bg: x => throneRoom(x),
   draw: (x, t) => { for (let i = 0; i < 5; i++) woman(x, 760 + i * 100, 1000, .72, { seed: 60 + i, garland: i === 1 }); },
-  fx: x => darken(x, .25), cam: push(E, [960, 700, 1.2], [960, 540, 1.0]), stk: [st('ไม่ได้มีเพียงความรักของกษัตริย์', E.P(15) + 1.2, 960, 140), st('ความคาดหวังของราชบัลลังก์', E.P(16) + 4, 960, 230, { big: true })] });
+  fx: x => darken(x, .25), cam: push(E, [960, 700, 1.2], [960, 540, 1.0]), stk: [st('ไม่ได้มีเพียงความรักของกษัตริย์', E.P(15) + 1.2, 960, 140)] });
+// the five photographs laid out on the desk, one after another
+export const s10photos = E => deskInsert(E, { seed: 103,
+  draw: (x, t) => { const L = [['p1', 300, 600, -.06], ['p2', 630, 560, .04], ['p3', 960, 610, -.02], ['p4', 1290, 570, .05], ['p5', 1620, 610, -.04]]; L.forEach(([k, px, py, r], i) => photoPrint(x, k, px, py, 440, r, seg(t, E.T0 + .2 + i * .45, E.T0 + .7 + i * .45))); },
+  cam: push(E, [960, 520, 1.0], [960, 520, 1.06]), stk: [st('ความคาดหวังของราชบัลลังก์', E.P(16) + 4, 960, 150, { big: true })] });
 export const s10end = E => {
   const H = E.H;
   return { bg: x => gardenNight(x, { lit: [0, 1, 0, 0, 0] }),

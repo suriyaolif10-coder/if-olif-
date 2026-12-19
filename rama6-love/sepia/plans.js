@@ -72,7 +72,7 @@ const SPEC = {
   S10: ({ P, Pe }) => ({
     tail: 5.5,
     HIT: { show: P(0), k1: P(2), f1: P(3) + 1.4, k2: P(4), f2: P(6) + .2, k3: P(7), f3: P(8), k4: P(10), f4: P(11) + 1.6, k5: P(12), f5: P(13) + .3, king: P(14) + 1.4, pull: P(15), meet: P(18), off: Pe(19) + .6, ttl: Pe(19) + 1.7 },
-    SHOTS: [['s10book', 0], ['s10five', P(15) - .3, 'dissolve'], ['s10end', P(17) - .3, 'dissolve']],
+    SHOTS: [['s10book', 0], ['s10five', P(15) - .3, 'dissolve'], ['s10photos', P(16) - .3, 'dissolve'], ['s10end', P(17) - .3, 'dissolve']],
     paper: [],
     music: [[0, P(2), 'Dm', 'piano'], [P(2), P(7), 'Bb', 'box'], [P(7), P(12), 'Gm', 'zither'], [P(12), P(15), 'Eb', 'box'], [P(15), P(17), 'Gm', 'strings'], [P(17), 99, 'D', 'strings']],
     sfx: t => [['tick', t.k1], ['off', t.f1], ['tick', t.k2], ['tick', t.k3], ['tick', t.k4], ['off', t.f4], ['tick', t.k5], ['bell', t.f5], ['off', t.king], ['gong', t.king + .2], ['steps', t.meet - .6], ['off', t.off], ['gong', t.ttl], ['paper', t.ttl + .1]],

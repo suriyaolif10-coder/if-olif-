@@ -17,6 +17,8 @@ const plan = TL.SHOTS.map(([id, start, tr]) => ({ id, start, tin: TR[tr || 'cut'
 plan.forEach((s, i) => { s.end = i + 1 < plan.length ? plan[i + 1].start : TL.DUR; });
 const Pf = i => TL.P[Math.min(i, TL.P.length - 1)], Pef = i => TL.Pe[Math.min(i, TL.Pe.length - 1)];
 
+globalThis.PHOTOS = {};
+await Promise.all(['p1', 'p2', 'p3', 'p4', 'p5'].map(k => new Promise(res => { const im = new Image(); im.onload = () => { PHOTOS[k] = im; res(); }; im.onerror = () => res(); im.src = `photos/${k}.jpg`; })));
 const main = document.getElementById('c'), X = main.getContext('2d');
 await Promise.all([document.fonts.load('40px KanitS', 'พฤศจิกายน 2468'), document.fonts.load('40px KanitB', 'รัชกาลที่ 6')]);
 const GRIME = grime(1920, 1080), BGS = 1.5;
