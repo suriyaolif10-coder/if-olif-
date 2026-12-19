@@ -1,0 +1,8 @@
+S01 "สองวัน" — Paper-cut Lightbox style. Third-party material in this film:
+
+- Fonts: Chonburi (Cadson Demak) — SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/chonburi
+         Noto Serif Thai (Google) — SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/notoserifthai
+- Voice: Google Gemini text-to-speech, voice "Sulafat" (generated for this film with the user's own API key)
+- Picture engine: paper / stage / post modules adapted from the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar), three.js (MIT)
+- Music and sound effects: synthesized in code for this film (no samples)
+- No photographs of real people are used; the royal figures appear only as cut-paper silhouettes.
