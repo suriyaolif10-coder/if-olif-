@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "KanitB"; src: url("assets/fonts/Kanit-Bold.ttf"); }
+      @font-face { font-family: "KanitS"; src: url("assets/fonts/Kanit-SemiBold.ttf"); }
+      :root { --ground: #2a2018; --paper: #e9dcc0; --ink: #f6ecd6; --accent: #d9a441; --font-display: "KanitB"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); overflow: hidden;
+        background: radial-gradient(ellipse at 50% 45%, #4a3a2a 0%, #2a2018 60%, #17110c 100%); }
+      .layer { position: absolute; inset: 0; }
+      #sun { position: absolute; left: 960px; top: 470px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(217,164,65,.35) 0%, rgba(217,164,65,0) 65%); }
+      #kicker { position: absolute; left: 0; right: 0; top: 330px; text-align: center; color: var(--accent);
+        font-family: "KanitS"; font-size: 40px; letter-spacing: .25em; }
+      #title { position: absolute; left: 0; right: 0; top: 400px; text-align: center; color: var(--ink); font-size: 150px; line-height: 1.1; }
+      #title span { display: inline-block; }
+      #rule { position: absolute; left: 610px; top: 610px; width: 700px; height: 6px; background: var(--accent); transform-origin: 0 50%; }
+      #sub { position: absolute; left: 0; right: 0; top: 650px; text-align: center; color: var(--paper); font-family: "KanitS"; font-size: 52px; }
+      #badge { position: absolute; right: 120px; bottom: 110px; padding: 14px 30px; border: 3px solid var(--accent); border-radius: 40px;
+        color: var(--accent); font-family: "KanitS"; font-size: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div id="bg" class="clip layer" data-start="0" data-duration="8" data-track-index="0"><div id="sun"></div></div>
+      <div id="kicker" class="clip" data-start="0" data-duration="8" data-track-index="1">HYPERFRAMES · TEST</div>
+      <h1 id="title" class="clip" data-start="0" data-duration="8" data-track-index="2"><span>ท</span><span>ด</span><span>ส</span><span>อ</span><span>บ</span><span>&nbsp;</span><span>ส</span><span>กิ</span><span>ล</span></h1>
+      <div id="rule" class="clip" data-start="0" data-duration="8" data-track-index="3"></div>
+      <div id="sub" class="clip" data-start="0" data-duration="8" data-track-index="4">เขียนเป็น HTML · เรนเดอร์เป็นวิดีโอ</div>
+      <div id="badge" class="clip" data-start="0" data-duration="8" data-track-index="5">✓ ติดตั้งสำเร็จ</div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sun", { scale: 0.6, opacity: 0 }, { scale: 1.1, opacity: 1, duration: 7.5, ease: "sine.inOut" }, 0);
+      tl.fromTo("#kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.fromTo("#title span", { opacity: 0, y: 80, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.7, ease: "back.out(1.8)", stagger: 0.07 }, 0.6);
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power4.inOut" }, 1.5);
+      tl.fromTo("#sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.0);
+      tl.fromTo("#badge", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 2.8);
+      tl.to("#title", { scale: 1.04, duration: 4.5, ease: "none" }, 2.4);
+      tl.to(["#kicker", "#title", "#rule", "#sub", "#badge"], { opacity: 0, duration: 0.5, ease: "power2.in" }, 7.3);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
