@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #title { position: absolute; inset: 0; }
+    #title-kicker { position: absolute; left: 0; right: 0; top: 462px; text-align: center; font-family: "Taviraj"; font-size: 32px; line-height: 40px;
+      letter-spacing: 0.32em; color: #7a2a1a; }
+    #title-main { position: absolute; left: 0; right: 0; top: 524px; text-align: center; font-family: "Chonburi"; font-size: 124px;
+      line-height: 1.12; color: #2b1d12; --wipe: 0%;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--wipe) - 14%), transparent var(--wipe));
+      mask-image: linear-gradient(90deg, #000 calc(var(--wipe) - 14%), transparent var(--wipe)); }
+    #title-main .title-hl { color: #8f2418; }
+    #title-rule { position: absolute; left: 560px; top: 712px; width: 800px; height: 4px;
+      background: linear-gradient(90deg, rgba(160,110,40,0), #a06e28 18%, #c99a46 50%, #a06e28 82%, rgba(160,110,40,0)); transform-origin: 50% 50%; }
+    #title-sub { position: absolute; left: 0; right: 0; top: 748px; text-align: center; font-family: "Taviraj"; font-size: 46px; color: #3a2a1c; }
+    #title-sub span { display: inline-block; }
+    #title-sub .title-dot { color: #7b551f; margin: 0 18px; }
+    #title-ink { position: absolute; inset: 0; }
+    #title-inkfill { position: absolute; inset: 0; background: #140e0a; opacity: 0; }
+  </style>
+  <div id="title" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="title-kicker" class="clip" data-start="0" data-duration="7.8" data-track-index="0">สารคดีเชิงละคร</div>
+    <h1 id="title-main" class="clip" data-start="0" data-duration="7.8" data-track-index="1"><span class="title-hl">รักโศก</span>ของรัชกาลที่ 6</h1>
+    <div id="title-rule" class="clip" data-start="0" data-duration="7.8" data-track-index="2"></div>
+    <div id="title-sub" class="clip" data-start="0" data-duration="7.8" data-track-index="3"><span id="title-s1">ห้าสตรี</span><span class="title-dot" id="title-d1">·</span><span id="title-s2">หนึ่งบัลลังก์</span><span class="title-dot" id="title-d2">·</span><span id="title-s3">และความรักที่ไม่อาจกำหนดชะตาได้</span></div>
+    <div id="title-ink" class="clip" data-start="0" data-duration="7.8" data-track-index="4"><div id="title-inkfill"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title-kicker", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power3.out" }, 0.1);
+    tl.fromTo("#title-main", { "--wipe": "0%" }, { "--wipe": "116%", duration: 1.4, ease: "power2.inOut" }, 0.05);
+    tl.fromTo("#title-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power4.inOut" }, 1.15);
+    const seg = [["#title-s1", 1.9], ["#title-d1", 2.45], ["#title-s2", 2.7], ["#title-d2", 3.25], ["#title-s3", 3.5]];
+    seg.forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, t));
+    tl.fromTo("#title-inkfill", { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power2.in" }, 6.85);
+    window.__timelines["title"] = tl;
+  </script>
+</template>
