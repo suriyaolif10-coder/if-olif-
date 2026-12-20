@@ -44,6 +44,16 @@ secs.forEach(([t0, t1, cn, ins], si) => {
 function crickets(len, seed) { const o = mono(len), r = rng(seed); for (let c = 0; c < 3; c++) { const f = 4200 + c * 650, per = .9 + c * .37; for (let t0 = Math.abs(r()) * per; t0 < len; t0 += per * (.85 + Math.abs(r()) * .3)) for (let k = 0; k < 3; k++) { const s0 = Math.round((t0 + k * .045) * SR), L = Math.round(.03 * SR); for (let i = 0; i < L && s0 + i < o.length; i++) o[s0 + i] += Math.sin(2 * Math.PI * f * i / SR) * Math.sin(Math.PI * i / L) * .5; } } return o; }
 function noiseBed(len, seed, lp = .02) { const o = mono(len), r = rng(seed); let y = 0, z = 0; for (let i = 0; i < o.length; i++) { y += lp * (r() - y); z += lp * .5 * (y - z); o[i] = z * 6; } return o; }
 amb.addMono(noiseBed(DUR, 5, .03), 0, .22);
+// transition swooshes: the user's own swoosh pack, cut into single sounds in sfx/ (kept out of git).
+// Each is placed so its loudest moment lands on the hit time.
+const SW_DIR = path.join(DIR, 'sfx'), SW_PEAK = fs.existsSync(path.join(SW_DIR, 'peaks.json')) ? JSON.parse(fs.readFileSync(path.join(SW_DIR, 'peaks.json'))) : {};
+const swCache = {};
+function swoosh(name, tPeak, gain, pan = 0) {
+  if (!(name in SW_PEAK)) return;
+  const b = swCache[name] ||= MIX.loadAudio(path.join(SW_DIR, name + '.wav'));
+  const off = Math.round((tPeak - SW_PEAK[name]) * SR), a = ((pan + 1) * Math.PI) / 4, gl = Math.cos(a) * Math.SQRT2 * gain, gr = Math.sin(a) * Math.SQRT2 * gain;
+  for (let i = 0; i < b.n; i++) { const j = off + i; if (j < 0) continue; if (j >= N) break; fx.L[j] += b.L[i] * gl; fx.R[j] += b.R[i] * gr; }
+}
 const SFX = {
   click: t => fx.addMono(I.tvClick(), t, .1),
   paper: (t, i) => fx.addMono(I.paperFwip(.7, 3 + i), t, .045, (i % 3 - 1) * .3),
@@ -51,7 +61,7 @@ const SFX = {
   tick: (t, i) => fx.addMono(I.woodTick(1.5 + (i % 3) * .3), t, .06),
   snap: t => { fx.addMono(I.noiseSweep(.45, 5000, 900, { pink: true, seed: 21 }), t, .16); fx.addMono(I.thud(260, .04, 2), t + .02, .1); },
   gong: t => { const g = I.bell(110, 4.5, 1.8, 2.76); gong.addMono(g, t, .18); verb.addMono(g, t, .2); fx.addMono(I.subBoom(2.2, 52, 26), t, .14); },
-  whoosh: (t, i) => fx.addMono(I.noiseSweep(1.0, 500, 2400, { pink: true, seed: 13 + i }), t, .06),
+  whoosh: t => swoosh('swoosh_rise', t + .25, .32),
   thud: (t, i) => fx.addMono(I.thud(180, .06, 5 + i), t, .14),
   crickets: t => { amb.addMono(crickets(Math.min(14, DUR - t), 3), t, .045, -.3); amb.addMono(crickets(Math.min(14, DUR - t), 9), t, .035, .35); },
   petal: (t, i) => { const x = I.musicBox(93 + (i % 3) * 2, { decay: 1.6, seed: 60 + i }); box.addMono(x, t, .05, .2); verb.addMono(x, t, .08); },
@@ -65,6 +75,17 @@ TL.sfx.forEach(([k, t], i) => { if (t != null && t >= 0 && t < DUR && SFX[k]) SF
 // a soft pop under every sticker (from the shots), and the paper rustle on desk inserts
 const plan = TL.SHOTS.map(([id, start]) => ({ id, start })); plan.forEach((s, i) => { s.end = i + 1 < plan.length ? plan[i + 1].start : DUR; });
 const P = i => TL.P[Math.min(i, TL.P.length - 1)], Pe = i => TL.Pe[Math.min(i, TL.Pe.length - 1)];
+// a swoosh on every shot change: soft ones rotate on dissolves (peak mid-dissolve), a short one on hard cuts;
+// skipped where a scripted whoosh already sits
+const TRD = { cut: 0, dissolve: .6, slow: 1.2 }, whooshAt = TL.sfx.filter(([k, t]) => k === 'whoosh' && t != null).map(([, t]) => t + .25);
+let nsw = 0;
+TL.SHOTS.slice(1).forEach(([, start, tr = 'cut'], i) => {
+  const d = TRD[tr] ?? 0, tp = start + d / 2;
+  if (tp <= .2 || tp >= DUR - .2 || whooshAt.some(w => Math.abs(w - tp) < .6)) return;
+  if (d > 0) swoosh(['swoosh_soft1', 'swoosh_soft2', 'swoosh_soft3'][i % 3], tp, .2, (i % 2 ? .25 : -.25));
+  else swoosh('swoosh_cut', tp, .15, (i % 2 ? .2 : -.2));
+  nsw++;
+});
 let pops = 0;
 for (const p of plan) { const sh = SC[p.id]({ H, T0: p.start, T1: p.end, DUR, P, Pe, scene: S }); for (const st of sh.stk || []) if (st.at >= p.start - .1 && st.at < p.end) { const x = I.woodTick(st.big ? 1.1 : 1.6); fx.addMono(x, st.at, st.big ? .07 : .05, (pops % 3 - 1) * .25); const b = I.musicBox(st.big ? 84 : 91, { decay: .5, seed: 70 + pops }); box.addMono(b, st.at + .01, .03); pops++; } }
 
@@ -80,4 +101,4 @@ MIX.highpass(mix, 30); MIX.fadeOut(mix, DUR - Math.max(1.2, TL.fadeOut), DUR);
 const M = MIX.master(mix, 0.7, 0.7, { lufs: -14 });
 fs.mkdirSync(path.join(DIR, 'out'), { recursive: true });
 MIX.writeWav(path.join(DIR, `out/mix_${S}.wav`), mix);
-console.log(`${S}: wrote out/mix_${S}.wav (${DUR}s, ${M.lufs.toFixed(1)} LUFS, ${pops} sticker pops)`);
+console.log(`${S}: wrote out/mix_${S}.wav (${DUR}s, ${M.lufs.toFixed(1)} LUFS, ${pops} sticker pops, ${nsw} swooshes)`);

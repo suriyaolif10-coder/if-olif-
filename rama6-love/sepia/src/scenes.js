@@ -37,6 +37,8 @@ function photoPrint(x, key, cx, cy, h, rot = 0, k = 1) {
   for (const sx of [-1, 1]) { x.save(); x.translate(sx * w * .38, -h / 2 - b); x.rotate(sx * .5); x.fillStyle = 'rgba(214,200,160,.75)'; x.fillRect(-36, -12, 72, 24); x.restore(); }
   x.restore();
 }
+// add a real photo print on top of any shot, popping in at time `at`
+function withPhoto(sh, key, at, cx, cy, h, rot = 0) { const d = sh.draw; sh.draw = (x, t) => { d && d(x, t); photoPrint(x, key, cx, cy, h, rot, seg(t, at, at + .5)); }; return sh; }
 // ——— shared rooms ———
 function frameOnWall(x, cx, cy, w, h, o = {}) { rect(x, cx - w / 2, cy - h / 2, w, h, PAL.gold, { w: 3 }); rect(x, cx - w / 2 + 14, cy - h / 2 + 14, w - 28, h - 28, o.inner || '#9a9682', { w: 2 }); if (o.land) { line(x, [[cx - w / 2 + 20, cy + 10], [cx - w * .1, cy - h * .15], [cx + w * .1, cy + 4], [cx + w / 2 - 20, cy - h * .1]], { w: 2, alpha: .6 }); } }
 function pottedPalm(x, cx, gy, s = 1) { palm(x, cx, gy - 70 * s, 260 * s, { col: PAL.greenD }); shape(x, [[cx - 44 * s, gy - 80 * s], [cx + 44 * s, gy - 80 * s], [cx + 34 * s, gy], [cx - 34 * s, gy]], '#8a6e55', { w: 2.6 }); hatch(x, [[cx - 44 * s, gy - 80 * s], [cx + 44 * s, gy - 80 * s], [cx + 34 * s, gy], [cx - 34 * s, gy]], { gap: 7, alpha: .2 }); }
@@ -195,7 +197,7 @@ function study(E, o = {}) {
     fx: (x, t) => { darken(x, o.dark ? o.dark(t) : .22); warmth(x, .3); },
     cam: o.cam || push(E, [960, 600, 1.06], [980, 560, 1.0]), stk: o.stk };
 }
-export const s02desk = E => study(E, { stk: [big('รัชกาลที่ 6', E.P(0) + .1, { x: 300 }), st('พระปรีชาสามารถ', E.P(1) + 1.2, 300, 210)] });
+export const s02desk = E => withPhoto(study(E, { stk: [big('รัชกาลที่ 6', E.P(0) + .1, { x: 300 }), st('พระปรีชาสามารถ', E.P(1) + 1.2, 300, 210)] }), 'k1', E.P(0) + .4, 1420, 530, 720, .03);
 export const s02books = E => deskInsert(E, { seed: 22,
   props: x => { for (let i = 0; i < 4; i++) rect(x, 260 + i * 8, 640 - i * 70, 460 - i * 16, 70, [PAL.red, PAL.green, PAL.woodL, '#5a4a6a'][i], { w: 2.6 }); paperSheet(x, 1180, 520, 520, 640, .06, { draw: x => { txt(x, 'บทละคร', 0, -230, 56); seed(5); for (let i = 0; i < 9; i++) { const P = []; for (let u = 0; u < 360 - (i % 3) * 60; u += 12) P.push([-200 + u, -140 + i * 48 + Math.sin(u * .2 + i) * 3]); line(x, P, { w: 1.6, alpha: .45, double: false, over: 0 }); } } });
     line(x, [[1500, 900], [1760, 700]], { w: 6 }); line(x, [[1480, 920], [1500, 900]], { w: 10, ink: '#4a3a2e' }); shape(x, ellPts(560, 900, 90, 36, 20), '#d8cfba', { w: 2.4 }); },
@@ -214,12 +216,12 @@ export const s02five = E => ({ bg: x => corridor(x),
 // ════════ the five women (black silhouettes, named by stickers) ════════
 function silShot(E, o) {
   return { bg: x => o.garden ? gardenNight(x, { lit: [1, 0, 1, 0, 1] }) : palaceRoom(x, { seed: 40 + o.n }),
-    draw: (x, t) => { const k = ss(seg(t, E.T0 + .1, E.T0 + .7)); x.save(); x.globalAlpha = k; woman(x, o.x ?? 1100, o.garden ? 1000 : 1040, o.s ?? 1.55, { seed: 50 + o.n, garland: o.garland }); x.restore(); for (let i = 0; i < 5; i++) { const on = i < o.n; shape(x, ellPts(1500 + i * 64 - 128 + 140, 950, 20, 20, 14), i === o.n - 1 ? '#c89a50' : on ? '#7a7064' : '#d2cab4', { w: 2.4 }); } },
+    draw: (x, t) => { const k = ss(seg(t, E.T0 + .1, E.T0 + .7)); if (o.photo && globalThis.PHOTOS?.[o.photo]) photoPrint(x, o.photo, o.px ?? 1180, 520, o.ph ?? 720, o.rot ?? .03, seg(t, E.T0 + .15, E.T0 + .75)); else { x.save(); x.globalAlpha = k; woman(x, o.x ?? 1100, o.garden ? 1000 : 1040, o.s ?? 1.55, { seed: 50 + o.n, garland: o.garland }); x.restore(); } for (let i = 0; i < 5; i++) { const on = i < o.n; shape(x, ellPts(1500 + i * 64 - 128 + 140, 950, 20, 20, 14), i === o.n - 1 ? '#c89a50' : on ? '#7a7064' : '#d2cab4', { w: 2.4 }); } },
     fx: x => darken(x, o.garden ? .1 : .18),
     cam: push(E, [1060, 560, 1.0], [1100, 520, 1.12]), stk: [big(`หญิงคนที่ ${o.n}`, E.T0 + .35, { x: 400, y: 120 }), ...o.stk] };
 }
 // ════════ S03 · the first: engagement, then broken ════════
-export const s03sil = E => silShot(E, { n: 1, stk: [st('หม่อมเจ้าวรรณวิมล วรวรรณ', E.P(1) + .4, 400, 230), st('พระวรกัญญาปทาน', E.P(2) + 2.4, 400, 320), st('พระองค์เจ้าวัลลภาเทวี', E.P(2) + 4.6, 400, 410), st('พระคู่หมั้น', E.P(3) + .1, 400, 500, { big: true })] });
+export const s03sil = E => silShot(E, { n: 1, photo: 'w1', stk: [st('หม่อมเจ้าวรรณวิมล วรวรรณ', E.P(1) + .4, 400, 230), st('พระวรกัญญาปทาน', E.P(2) + 2.4, 400, 320), st('พระองค์เจ้าวัลลภาเทวี', E.P(2) + 4.6, 400, 410), st('พระคู่หมั้น', E.P(3) + .1, 400, 500, { big: true })] });
 const engagePaper = x => decree(x, 640, 820, 'ประกาศ', ['เรื่อง การหมั้น', 'พระวรกัญญาปทาน'], { rows: 7, seal: 1 });
 export const s03letter = E => deskInsert(E, { seed: 33,
   draw: (x, t) => tearable(x, 900, 560, 640, 820, eo(seg(t, E.H.snap, E.H.snap + .5)), engagePaper),
@@ -243,7 +245,7 @@ function windowShot(E, o = {}) {
 export const s03window = E => windowShot(E, { lit: E.H.heart, stk: [st('หัวใจผูกพันอยู่กับใคร?', E.P(9) + .4, 1560, 180, { big: true })] });
 
 // ════════ S04 · the second: love in the garden; the throne waits ════════
-export const s04sil = E => silShot(E, { n: 2, garden: true, garland: true, stk: [st('หม่อมเจ้าวรรณพิมล วรวรรณ', E.P(0) + .8, 400, 230), st('น้องต่างมารดาของพระคู่หมั้นเดิม', E.P(1) + 1, 400, 320), st('พระนางเธอลักษมีลาวัณ', E.P(3) + .1, 400, 420, { big: true })] });
+export const s04sil = E => silShot(E, { n: 2, garden: true, garland: true, photo: 'w2', px: 1290, stk: [st('หม่อมเจ้าวรรณพิมล วรวรรณ', E.P(0) + .8, 400, 230), st('น้องต่างมารดาของพระคู่หมั้นเดิม', E.P(1) + 1, 400, 320), st('พระนางเธอลักษมีลาวัณ', E.P(3) + .1, 400, 420, { big: true })] });
 function walkGarden(E, o) {
   return { bg: x => gardenNight(x),
     draw: (x, t) => { const tl = t - E.T0, p = o.pos(t); king(x, p[0], 1000, 1.05, { walk: o.walk ? tl * 6 : null, seed: 11 }); woman(x, p[1], 1000, 1.0, { walk: o.walk ? tl * 6 + 2 : null, garland: true, seed: 52 });
@@ -273,7 +275,7 @@ export const s05villa = E => villaShot(E, { walker: true, stk: [st('แยกไ
 export const s05years = E => villaShot(E, { night: true, stk: [st('หลายสิบปีต่อมา', E.H.years, 1560, 200), big('29 สิงหาคม 2504', E.H.date + .2, { x: 1560, y: 100 })] });
 
 // ════════ S06 · the third: the wedding, beside him to the end ════════
-export const s06sil = E => silShot(E, { n: 3, stk: [st('คุณเปรื่อง สุจริตกุล', E.P(1) + .3, 400, 230), st('ธิดาเจ้าพระยาสุธรรมมนตรี', E.H.father, 400, 320)] });
+export const s06sil = E => silShot(E, { n: 3, photo: 'w3', stk: [st('คุณเปรื่อง สุจริตกุล', E.P(1) + .3, 400, 230), st('ธิดาเจ้าพระยาสุธรรมมนตรี', E.H.father, 400, 320)] });
 export const s06wedding = E => deskInsert(E, { seed: 61,
   props: x => { paperSheet(x, 1340, 560, 520, 680, .05, { draw: x => decree(x, 520, 680, 'บันทึก', ['การอภิเษกสมรส'], { rows: 8, seal: 1 }) }); shape(x, ellPts(620, 620, 300, 130, 36), PAL.gold, { w: 3 }); shape(x, ellPts(620, 600, 250, 100, 36), '#c8ad72', { w: 2 });
     shape(x, [[560, 600], [600, 520], [680, 540], [690, 600]], '#ebe3cf', { w: 2.6 }); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; ell(x, 620 + Math.cos(a) * 200, 600 + Math.sin(a) * 76, 9, 9, '#f0ead8', { w: 1.6 }); } },
@@ -291,9 +293,9 @@ export const s07sil = E => deskInsert(E, { seed: 70,
 export const s07news = E => nursery(E, { baby: false, flame: t => ss(seg(t, E.H.hope - .3, E.H.hope + .5)), warm: t => .4 * ss(seg(t, E.H.hope, E.H.hope + 2)), dark: t => .45 - .25 * ss(seg(t, E.H.hope, E.H.hope + 2)),
   stk: [st('ข่าวการทรงพระครรภ์', E.P(4) + .5, 1500, 180), st('ความหวังกลับมาอีกครั้ง', E.P(5) + 1, 1500, 270, { big: true })] });
 const queenPaper = (s = 1) => x => decree(x, 620, 800, 'ประกาศ', ['สถาปนา', 'สมเด็จพระนางเจ้าอินทรศักดิศจี', 'พระบรมราชินี'], { rows: 5, seal: s });
-export const s07decree = E => deskInsert(E, { seed: 71,
+export const s07decree = E => withPhoto(deskInsert(E, { seed: 71,
   draw: (x, t) => { paperSheet(x, 900, 560, 620, 800, -.03, { draw: queenPaper(ss(seg(t, E.H.queen2 + .2, E.H.queen2 + .35))) }); const u = seg(t, E.H.queen2 - .2, E.H.queen2 + .3); if (u > 0 && u < 1) { const y = 960 - 300 * Math.sin(u * Math.PI); shape(x, [[1110, y - 160], [1170, y - 160], [1180, y], [1100, y]], PAL.wood, { w: 3 }); shape(x, ellPts(1140, y + 10, 70, 22, 20), '#8a3428', { w: 2.6 }); } },
-  shake: t => 7 * Math.max(0, 1 - Math.abs(t - E.H.queen2 - .25) * 5), stk: [st('พระบรมราชินี', E.H.queen2 + .4, 1560, 200, { big: true })] });
+  shake: t => 7 * Math.max(0, 1 - Math.abs(t - E.H.queen2 - .25) * 5), stk: [st('พระบรมราชินี', E.H.queen2 + .4, 1560, 200, { big: true })] }), 'w4', E.H.queen2 + .8, 1520, 640, 600, .05);
 export const s07loss = E => nursery(E, { baby: false, flame: t => 1 - ss(seg(t, E.H.fail, E.H.fail + .2)), smoke: t => seg(t, E.H.fail + .1, E.H.fail + 3), warm: t => .4 * (1 - ss(seg(t, E.H.fail, E.H.fail + .6))), dark: t => .2 + .35 * ss(seg(t, E.H.fail, E.H.fail + .6)),
   stk: [st('ความหวังไม่เป็นจริง', E.P(8) + 1.2, 1500, 180, { dark: true })] });
 export const s07strip = E => deskInsert(E, { seed: 72,
@@ -304,7 +306,7 @@ export const s07corridor = E => ({ bg: x => corridor(x, { seed: 26 }),
   fx: (x, t) => darken(x, .25 + .25 * seg(t, E.T0, E.T1)), cam: push(E, [960, 600, 1.0], [960, 560, 1.1]), stk: [st('ความหวังของแผ่นดิน', E.P(13) + .8, 1500, 180), st('ถอยออกมาอย่างเงียบ ๆ', E.P(14) + 1, 1500, 270)] });
 
 // ════════ S08 · the fifth: the theatre, the title, the hope comes true ════════
-export const s08sil = E => silShot(E, { n: 5, stk: [st('คุณเครือแก้ว อภัยวงศ์', E.P(0) + 1, 400, 230, { big: true })] });
+export const s08sil = E => silShot(E, { n: 5, photo: 'w5a', stk: [st('คุณเครือแก้ว อภัยวงศ์', E.P(0) + 1, 400, 230, { big: true })] });
 export const s08theatre = E => ({
   bg: x => { rect(x, -20, -20, 1960, 1120, '#2e2924', { ink: false }); rect(x, 360, 160, 1200, 620, '#d8c9a0', { w: 3 }); tree(x, 620, 640, 70); tree(x, 1300, 650, 80); thaiRoof(x, 960, 560, 420, 200, { tiers: 2 }); rect(x, 360, 640, 1200, 140, PAL.woodL, { w: 3 }); grain(x, 360, 640, 1200, 140);
     shape(x, [[260, -20], [1660, -20], [1660, 160], [1560, 160], [1560, 800], [1660, 800], [1660, 1100], [260, 1100], [260, 800], [360, 800], [360, 160], [260, 160]], '#5a2a22', { w: 3 }); for (let u = 400; u < 1560; u += 60) line(x, [[u, 100], [u + 30, 160]], { w: 1.6, alpha: .5 }); hatch(x, rectPts(260, -20, 1400, 180), { gap: 8, alpha: .2 }); },
@@ -312,8 +314,8 @@ export const s08theatre = E => ({
     for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) { const sx = 160 + i * 210 + r * 60, sy = 960 + r * 110; if (r === 0 && i === 3) continue; shape(x, [[sx - 70, sy + 160], [sx - 70, sy], [sx - 50, sy - 40], [sx + 50, sy - 40], [sx + 70, sy], [sx + 70, sy + 160]], '#3a2a22', { w: 2.6 }); }
     king(x, 790, 1230, 1.5, { arms: 'down' }); glowAt(x, 960, 500, 500, .4); },
   fx: x => darken(x, .15), cam: push(E, [960, 600, 1.08], [960, 520, 1.0]), stk: [big('พ.ศ. 2467', E.H.year), st('ผ่านการแสดงละคร', E.P(1) + 2.6, 1690, 210)] });
-export const s08decree = E => deskInsert(E, { seed: 81, draw: (x, t) => paperSheet(x, 900, 560, 640, 800, .02, { draw: x => decree(x, 640, 800, 'ประกาศ', ['สถาปนา', 'พระนางเจ้าสุวัทนา', 'พระวรราชเทวี'], { rows: 5, seal: ss(seg(t, E.H.title, E.H.title + .3)) }) }),
-  stk: [st('พระนางเจ้าสุวัทนา พระวรราชเทวี', E.H.title + .3, 1500, 200)] });
+export const s08decree = E => withPhoto(deskInsert(E, { seed: 81, draw: (x, t) => paperSheet(x, 900, 560, 640, 800, .02, { draw: x => decree(x, 640, 800, 'ประกาศ', ['สถาปนา', 'พระนางเจ้าสุวัทนา', 'พระวรราชเทวี'], { rows: 5, seal: ss(seg(t, E.H.title, E.H.title + .3)) }) }),
+  stk: [st('พระนางเจ้าสุวัทนา พระวรราชเทวี', E.H.title + .3, 1500, 200)] }), 'w5b', E.H.title + .8, 1520, 640, 600, .04);
 export const s08hope = E => nursery(E, { baby: t => t > E.H.hope, warm: t => .2 + .3 * ss(seg(t, E.H.hope, E.H.hope + 1.5)), stk: [st('ความหวังเป็นจริง', E.P(4) + 2.2, 1500, 180, { big: true })] });
 
 // ════════ S09 · born on the 24th; the 26th; mother and child; growing up ════════
@@ -321,7 +323,7 @@ export const s09night = E => palaceNight(E, { stk: [big('24 พฤศจิก�
 export const s09crib = E => nursery(E, { baby: true, stk: [st('สมเด็จเจ้าฟ้าเพชรรัตนราชสุดา', E.H.name, 1380, 220), st('ประสูติ', E.H.name + 1.6, 1380, 310, { big: true })] });
 export const s09calendar = E => calendarTwo(E, E.H.cal, [st('สองวันต่อมา', E.H.two - .2, 1420, 300), big('26 พฤศจิกายน', E.H.cal + 1, { x: 1420, y: 170 })]);
 export const s09candle = E => candleShot(E, E.H.candleOut, [st('เสด็จสวรรคต', E.H.candleOut + .4, 1500, 250, { dark: true })]);
-export const s09mother = E => windowShot(E, { king: false, mother: true, stk: [st('พระนางเจ้าสุวัทนา', E.P(4) + .8, 380, 170), st('เลี้ยงดูโดยปราศจากพระราชบิดา', E.P(4) + 4, 380, 260)] });
+export const s09mother = E => withPhoto(windowShot(E, { king: false, mother: true, stk: [st('พระนางเจ้าสุวัทนา', E.P(4) + .8, 380, 170), st('เลี้ยงดูโดยปราศจากพระราชบิดา', E.P(4) + 4, 380, 260)] }), 'w5c', E.P(4) + 1.4, 1360, 560, 720, .03);
 export const s09grow = E => ({ bg: x => { palaceRoom(x, { seed: 91 }); shape(x, ellPts(1300, 420, 110, 140, 30), PAL.gold, { w: 3.4 }); shape(x, ellPts(1300, 420, 86, 114, 30), '#a9a28c', { w: 2 }); x.save(); x.translate(1300, 470); x.scale(.5, .5); king(x, 0, 120, 1, { seed: 11 }); x.restore(); line(x, [[1300, 260], [1300, 220]], { w: 2 }); },
   draw: (x, t) => { const k = t < E.H.grow1 ? 0 : t < E.H.grow2 ? .5 : 1; const sz = [.7, 1.0, 1.35][k * 2]; woman(x, 980, 1040, sz, { seed: 57 }); },
   fx: (x, t) => { const d = Math.max(1 - Math.abs(t - E.H.grow1) / .3, 1 - Math.abs(t - E.H.grow2) / .3, 0); darken(x, .2 + .6 * ss(d)); },
@@ -342,8 +344,8 @@ export const s10five = E => ({ bg: x => throneRoom(x),
   fx: x => darken(x, .25), cam: push(E, [960, 700, 1.2], [960, 540, 1.0]), stk: [st('ไม่ได้มีเพียงความรักของกษัตริย์', E.P(15) + 1.2, 960, 140)] });
 // the five photographs laid out on the desk, one after another
 export const s10photos = E => deskInsert(E, { seed: 103,
-  draw: (x, t) => { const L = [['p1', 300, 600, -.06], ['p2', 630, 560, .04], ['p3', 960, 610, -.02], ['p4', 1290, 570, .05], ['p5', 1620, 610, -.04]]; L.forEach(([k, px, py, r], i) => photoPrint(x, k, px, py, 440, r, seg(t, E.T0 + .2 + i * .45, E.T0 + .7 + i * .45))); },
-  cam: push(E, [960, 520, 1.0], [960, 520, 1.06]), stk: [st('ความคาดหวังของราชบัลลังก์', E.P(16) + 4, 960, 150, { big: true })] });
+  draw: (x, t) => { const L = [['w1', 300, 580, -.06], ['w2', 630, 540, .04], ['w3', 960, 590, -.02], ['w4', 1290, 550, .05], ['w5a', 1620, 590, -.04]]; L.forEach(([k, px, py, r], i) => photoPrint(x, k, px, py, 440, r, seg(t, E.T0 + .2 + i * .45, E.T0 + .7 + i * .45))); },
+  cam: push(E, [960, 520, 1.0], [960, 520, 1.06]), stk: [st('ความคาดหวังของราชบัลลังก์', E.P(16) + 4, 960, 150, { big: true }), ...['วัลลภาเทวี', 'ลักษมีลาวัณ', 'สุจริตสุดา', 'อินทรศักดิศจี', 'สุวัทนา'].map((n, i) => st(n, E.T0 + .7 + i * .45, 300 + i * 330, 860, { size: 30 }))] });
 export const s10end = E => {
   const H = E.H;
   return { bg: x => gardenNight(x, { lit: [0, 1, 0, 0, 0] }),
