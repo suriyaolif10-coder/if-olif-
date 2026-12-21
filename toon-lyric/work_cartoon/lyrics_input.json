@@ -1,0 +1,328 @@
+{
+ "title": "พี่ไม่ได้แพ้",
+ "artist": "",
+ "lyricKeyword": "#FFD23F",
+ "crossfadeSec": 0.24,
+ "scenes": [
+  {
+   "scene": "boss_walk_in",
+   "words": [
+    {
+     "word": "พี่",
+     "s": 0.26,
+     "e": 0.52,
+     "line": 1
+    },
+    {
+     "word": "บอก",
+     "s": 0.54,
+     "e": 0.74,
+     "line": 1
+    },
+    {
+     "word": "ตรงๆ",
+     "s": 0.76,
+     "e": 1.4,
+     "line": 1
+    },
+    {
+     "word": "นี่มัน",
+     "s": 1.42,
+     "e": 1.64,
+     "line": 2
+    },
+    {
+     "word": "ทางของพี่",
+     "s": 1.66,
+     "e": 1.88,
+     "line": 2,
+     "highlight": true
+    },
+    {
+     "word": "ชัดๆ",
+     "s": 1.9,
+     "e": 2.0,
+     "line": 2,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "scene": "power_rising",
+   "words": [
+    {
+     "word": "พี่บอกแล้วไง",
+     "s": 3.3,
+     "e": 4.06,
+     "line": 1
+    },
+    {
+     "word": "ว่าของพี่",
+     "s": 4.08,
+     "e": 4.7,
+     "line": 2
+    },
+    {
+     "word": "กำลังขึ้น",
+     "s": 4.72,
+     "e": 5.44,
+     "line": 2,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "scene": "not_lose_just_soft",
+   "words": [
+    {
+     "word": "พี่ไม่ได้แพ้",
+     "s": 6.1,
+     "e": 7.82,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "แต่พี่",
+     "s": 7.84,
+     "e": 8.2,
+     "line": 2
+    },
+    {
+     "word": "ออมให้",
+     "s": 8.22,
+     "e": 8.74,
+     "line": 2,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "scene": "big_bro_warning",
+   "words": [
+    {
+     "word": "อย่าดีกว่า",
+     "s": 9.56,
+     "e": 10.06,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "ไอ้น้อง",
+     "s": 10.08,
+     "e": 10.44,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "scene": "laughing_at_kid",
+   "words": [
+    {
+     "word": "ฮ่าๆ",
+     "s": 11.4,
+     "e": 12.82,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "เด็กๆ",
+     "s": 12.84,
+     "e": 13.26,
+     "line": 1
+    },
+    {
+     "word": "ไปไอ้น้อง",
+     "s": 13.28,
+     "e": 13.74,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "scene": "who_am_i_vs",
+   "words": [
+    {
+     "word": "ถ้าเอ็งรู้ว่า",
+     "s": 14.58,
+     "e": 15.18,
+     "line": 1
+    },
+    {
+     "word": "กูเป็นใคร",
+     "s": 15.2,
+     "e": 15.68,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "แล้วเอ็ง",
+     "s": 15.7,
+     "e": 16.06,
+     "line": 2
+    },
+    {
+     "word": "จะหนาว",
+     "s": 16.08,
+     "e": 16.58,
+     "line": 2,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "scene": "cant_beat_me",
+   "words": [
+    {
+     "word": "ฮ่าๆ",
+     "s": 17.34,
+     "e": 17.88,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "ไม่ได้",
+     "s": 17.9,
+     "e": 18.92,
+     "line": 1
+    },
+    {
+     "word": "แดกกูหรอก",
+     "s": 18.94,
+     "e": 19.86,
+     "line": 1,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "scene": "spit_and_scoff",
+   "words": [
+    {
+     "word": "ถุย",
+     "s": 20.58,
+     "e": 21.98,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "อีบ้า",
+     "s": 22.0,
+     "e": 22.64,
+     "line": 1
+    },
+    {
+     "word": "กูนึกว่า",
+     "s": 22.66,
+     "e": 23.08,
+     "line": 2
+    },
+    {
+     "word": "เจ๋ง",
+     "s": 23.1,
+     "e": 23.32,
+     "line": 2,
+     "highlight": true
+    }
+   ]
+  },
+  {
+   "scene": "one_punch_more",
+   "words": [
+    {
+     "word": "ดอกเดียว",
+     "s": 23.82,
+     "e": 24.26,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "ไม่อยู่เฮ้ย",
+     "s": 24.28,
+     "e": 24.96,
+     "line": 1
+    },
+    {
+     "word": "ขออีก",
+     "s": 24.98,
+     "e": 25.38,
+     "line": 2
+    },
+    {
+     "word": "สักดอก",
+     "s": 25.4,
+     "e": 25.6,
+     "line": 2,
+     "highlight": true
+    },
+    {
+     "word": "แล้วกัน",
+     "s": 25.62,
+     "e": 25.94,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "scene": "soft_like_jelly",
+   "words": [
+    {
+     "word": "นิ่มขนาดนี้",
+     "s": 26.72,
+     "e": 27.46,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "นี่มันคน",
+     "s": 27.48,
+     "e": 28.06,
+     "line": 2
+    },
+    {
+     "word": "หรือขี้",
+     "s": 28.08,
+     "e": 28.52,
+     "line": 2,
+     "highlight": true
+    },
+    {
+     "word": "กันวะ",
+     "s": 28.54,
+     "e": 29.04,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "scene": "hits_so_hard",
+   "words": [
+    {
+     "word": "หืม",
+     "s": 29.96,
+     "e": 30.64,
+     "line": 1
+    },
+    {
+     "word": "ไอ้นี่",
+     "s": 30.66,
+     "e": 30.94,
+     "line": 1
+    },
+    {
+     "word": "ก็ตี",
+     "s": 30.96,
+     "e": 31.1,
+     "line": 1,
+     "highlight": true
+    },
+    {
+     "word": "จังเลย",
+     "s": 31.12,
+     "e": 31.48,
+     "line": 1,
+     "highlight": true
+    }
+   ]
+  }
+ ]
+}
