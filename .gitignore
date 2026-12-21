@@ -26,3 +26,10 @@ rama6-love/*-vertical-photos*.mp4
 rama6-love/sepia/sfx/
 rama6-love/rama6-cover-*.jpg
 rama6-love/shorts/
+# Big Jiew documentary: rendered outputs stay local
+bigjiew/out/
+bigjiew-wc/out/
+bigjiew/stills/
+bigjiew-wc/stills/
+bigjiew/*.mp4
+bigjiew-wc/*.mp4
