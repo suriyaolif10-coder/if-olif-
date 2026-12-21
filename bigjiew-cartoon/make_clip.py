@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Big Jiew cartoon version: assemble one scene as a 9:16 clip from generated images.
+
+Layout follows the storybook-short look:
+- slow zoom/pan on each picture
+- white lead line + big gold headline + red pill tags at the top, each popping in on its beat
+- drifting sparkles, Thai subtitles near the bottom
+- the film's own mix (voice + score + SFX)
+
+usage: make_clip.py S01 out.mp4
+"""
+import json, math, os, random, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.join(HERE, '..', 'bigjiew'); FONTS = os.path.join(PROJ, 'fonts')
+W, H, FPS = 1080, 1920, 30
+S = sys.argv[1]; OUT = sys.argv[2]
+
+# shots: (image, start, cam) ; titles: (t, kind, text, y)   kind: lead | gold | pill
+SCENES = {
+ 'S01': dict(
+  shots=[('01', 0.0, (1.18, 1.0, 0, -40)), ('02', 3.5, (1.0, 1.12, 0, 30)), ('03', 8.22, (1.0, 1.15, 0, -60)),
+         ('04', 16.91, (1.12, 1.0, 0, 0)), ('05', 21.44, (1.0, 1.1, 0, -30)), ('06', 24.55, (1.0, 1.18, 0, -40))],
+  titles=[(1.73, 'lead', 'ลองจินตนาการ', 170), (2.1, 'gold', 'ดูว่า...', 290),
+          (4.6, 'lead', 'เริ่มต้นจาก', 170), (4.9, 'gold', 'ครอบครัวทหาร', 290),
+          (8.6, 'lead', 'เติบโตในเส้นทาง', 170), (9.0, 'gold', 'ราชการ', 290), (13.8, 'pill', 'อำนาจสูงสุดของกองทัพ', 420),
+          (17.1, 'lead', 'แต่วันหนึ่ง...', 170), (20.0, 'gold', 'ถอดเครื่องแบบ', 290),
+          (21.8, 'lead', 'เดินเข้าสู่', 170), (22.2, 'gold', 'สนามการเมือง', 290),
+          (24.7, 'lead', 'ชายคนนั้นคือ', 170), (26.5, 'pill', 'พลเอกชวลิต ยงใจยุทธ', 300), (31.8, 'gold', 'บิ๊กจิ๋ว', 450)]),
+}
+SC = SCENES[S]
+sys.path.insert(0, PROJ)
+plan = json.loads(subprocess.check_output(['node', '-e', f"""import('{PROJ}/plans.js').then(m=>{{const fs=require('fs');const TL=m.makePlan('{S}',JSON.parse(fs.readFileSync('{PROJ}/align/{S}.json')));process.stdout.write(JSON.stringify({{dur:TL.DUR,cues:TL.cues}}))}})"""]))
+DUR = plan['dur']; N = int(DUR * FPS)
+ONLY = [float(a) for a in sys.argv[3:]]   # optional: only write stills at these times (preview)
+
+def F(n, s): return ImageFont.truetype(os.path.join(FONTS, n), s)
+FL, FG, FP, FS = F('Kanit-SemiBold.ttf', 58), F('Kanit-Bold.ttf', 132), F('Kanit-SemiBold.ttf', 50), F('Kanit-SemiBold.ttf', 50)
+
+def title_img(kind, text):
+    """Pre-render one title element as an RGBA sprite."""
+    if kind == 'lead':
+        f = FL; w = int(FL.getlength(text)) + 60; im = Image.new('RGBA', (w, 110)); d = ImageDraw.Draw(im)
+        d.text((w / 2, 55), text, font=f, fill=(255, 255, 255), anchor='mm', stroke_width=8, stroke_fill=(96, 10, 16)); return im
+    if kind == 'gold':
+        w = int(FG.getlength(text)) + 80; im = Image.new('RGBA', (w, 220)); d = ImageDraw.Draw(im)
+        d.text((w / 2 + 4, 116), text, font=FG, fill=(40, 0, 0, 160), anchor='mm', stroke_width=14, stroke_fill=(40, 0, 0, 160))   # drop shadow
+        d.text((w / 2, 110), text, font=FG, fill=(0, 0, 0), anchor='mm', stroke_width=12, stroke_fill=(118, 12, 18))
+        m = Image.new('L', im.size); ImageDraw.Draw(m).text((w / 2, 110), text, font=FG, fill=255, anchor='mm')
+        g = Image.new('RGBA', im.size); gd = ImageDraw.Draw(g)
+        for y in range(im.height):
+            k = min(1, max(0, (y - 40) / 140)); gd.line((0, y, w, y), fill=(255, int(244 - 70 * k), int(160 - 120 * k), 255))
+        im.paste(g, (0, 0), m)
+        d.line((w / 2 - 170, 205, w / 2 + 170, 205), fill=(240, 196, 90), width=6); return im
+    w = int(FP.getlength(text)) + 70; im = Image.new('RGBA', (w + 10, 110)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((5, 8, w + 5, 102), 20, fill=(176, 22, 30), outline=(244, 200, 96), width=5)
+    d.text((w / 2 + 5, 55), text, font=FP, fill=(255, 250, 238), anchor='mm'); return im
+
+TITLES = [(t, title_img(k, s), y) for t, k, s, y in SC['titles']]
+# a title stays until the next shot starts (titles belong to their shot)
+starts = [s[1] for s in SC['shots']] + [DUR + 1]
+def shot_end(t): return min(s for s in starts if s > t)
+
+def sub_img(text):
+    lines = [text]
+    if FS.getlength(text) > 940:   # two lines, broken at the Thai word boundary nearest the middle
+        from pythainlp.tokenize import word_tokenize
+        ws = word_tokenize(text, keep_whitespace=True); best = None
+        for k in range(1, len(ws)):
+            a, b = ''.join(ws[:k]).strip(), ''.join(ws[k:]).strip(); sc = max(FS.getlength(a), FS.getlength(b))
+            if best is None or sc < best[0]: best = (sc, a, b)
+        lines = [best[1], best[2]]
+    im = Image.new('RGBA', (W, 80 * len(lines) + 30)); d = ImageDraw.Draw(im)
+    for j, L in enumerate(lines): d.text((W / 2, 50 + 78 * j), L.replace('\u00a0', ' '), font=FS, fill=(255, 255, 255), anchor='mm', stroke_width=7, stroke_fill=(20, 14, 10))
+    return im
+SUBS = [(c['t0'], c['t1'], sub_img(c['th'])) for c in plan['cues']]
+
+PICS = {}
+def pic(name):
+    if name not in PICS:
+        p = os.path.join(HERE, 'img', name + '.png'); im = Image.open(p).convert('RGB')
+        PICS[name] = im.resize((int(W * 1.25), int(W * 1.25 * im.height / im.width)), Image.LANCZOS)
+    return PICS[name]
+
+def frame_of(i, t):
+    s0, s1 = SC['shots'][i][1], (SC['shots'][i + 1][1] if i + 1 < len(SC['shots']) else DUR)
+    z0, z1, dx, dy = SC['shots'][i][2]; k = (t - s0) / max(.1, s1 - s0); k = k * k * (3 - 2 * k)
+    z = z0 + (z1 - z0) * k; src = pic(SC['shots'][i][0])
+    cw, ch = src.width / 1.25 / z * 1.0, src.width / 1.25 * H / W / z
+    cx, cy = src.width / 2 + dx * k, src.height / 2 + dy * k
+    box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
+    return src.resize((W, H), Image.BILINEAR, box=box)
+
+random.seed(4); SPK = [(random.random() * W, random.random() * H, random.uniform(2, 6), random.uniform(.2, 1), random.random() * 6) for _ in range(70)]
+def sparkles(d, t):
+    for x, y, r, sp, ph in SPK:
+        yy = (y - t * 40 * sp) % H; a = int(150 * (.5 + .5 * math.sin(t * 2 + ph)))
+        d.ellipse((x - r, yy - r, x + r, yy + r), fill=(255, 240, 190, a))
+
+def pop(t, t0):
+    """Pop-in scale/alpha for a title appearing at t0."""
+    u = (t - t0) / .28
+    if u <= 0: return None
+    if u >= 1: return 1, 255
+    s = 1 + .18 * math.sin(u * math.pi) * (1 - u) + (u - 1) * .25 * (1 - u)
+    return max(.5, s), int(255 * min(1, u * 1.6))
+
+ff = None if ONLY else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                       '-i', os.path.join(PROJ, 'out', f'mix_{S}.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
+                       '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+XF = .5
+for n in ([int(x * FPS) for x in ONLY] or range(N)):
+    t = n / FPS; i = max(j for j, s in enumerate(SC['shots']) if s[1] <= t)
+    fr = frame_of(i, t)
+    if i + 1 < len(SC['shots']) and t > SC['shots'][i + 1][1] - XF:   # dissolve into the next shot
+        fr = Image.blend(fr, frame_of(i + 1, SC['shots'][i + 1][1]), (t - (SC['shots'][i + 1][1] - XF)) / XF)
+    fr = fr.convert('RGBA'); ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov)
+    top = Image.new('L', (W, H)); ImageDraw.Draw(top).rectangle((0, 0, W, 620), fill=70); top = top.filter(ImageFilter.GaussianBlur(120))
+    fr = Image.composite(Image.new('RGBA', (W, H), (10, 6, 4, 255)), fr, top)
+    sparkles(d, t); fr.alpha_composite(ov)
+    for t0, im, y in TITLES:
+        if t > shot_end(t0) - .05: continue
+        p = pop(t, t0)
+        if not p: continue
+        s, a = p; sp = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+        if a < 255: sp.putalpha(sp.getchannel('A').point(lambda v: v * a // 255))
+        fr.alpha_composite(sp, (int(W / 2 - sp.width / 2), int(y - sp.height / 2)))
+    for t0, t1, im in SUBS:
+        if t0 <= t < t1: fr.alpha_composite(im, (0, 1640 - im.height // 2))
+    if t > DUR - 1.2: fr = Image.blend(fr, Image.new('RGBA', (W, H), (0, 0, 0, 255)), (t - (DUR - 1.2)) / 1.2)
+    if ONLY: fr.convert('RGB').save(f'{OUT}_{t:05.2f}.jpg', quality=88); continue
+    ff.stdin.write(fr.convert('RGB').tobytes())
+if ff: ff.stdin.close(); ff.wait(); print('clip', OUT, f'{DUR:.1f}s')
