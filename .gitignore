@@ -40,3 +40,8 @@ toon-lyric/work_cartoon/*.mp4
 toon-lyric/work_cartoon/*.jpg
 __pycache__/
 village-fund/*.mp4
+papercut-band/frames/
+papercut-band/*.mp4
+papercut-band/*.wav
+papercut-band/paper.png
+papercut-band/test*.jpg

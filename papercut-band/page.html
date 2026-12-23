@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:TH;src:url(font.ttf)}
+body{margin:0;background:#000}#v{position:relative;width:1080px;height:1920px;overflow:hidden}
+svg text{font-family:TH}#tex{position:absolute;inset:0;background:url(paper.png);mix-blend-mode:multiply}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#fff0 58%,#5a2f1840 100%)}</style>
+<div id=v><svg width=1080 height=1920 viewBox="0 0 1080 1920"><defs>
+<filter id="cut" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feMorphology in="d" operator="dilate" radius="4" result="m"/><feFlood flood-color="#fbf1dc"/><feComposite in2="m" operator="in" result="edge"/>
+<feMerge result="p"><feMergeNode in="edge"/><feMergeNode in="d"/></feMerge>
+<feGaussianBlur in="m" stdDeviation="6" result="b"/><feOffset in="b" dx="5" dy="10"/><feComponentTransfer result="s0"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+<feColorMatrix in="s0" values="0 0 0 0 .12 0 0 0 0 .06 0 0 0 0 .08 0 0 0 1 0" result="s"/>
+<feMerge><feMergeNode in="s"/><feMergeNode in="p"/></feMerge></filter>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd97a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>
+<clipPath id="dress"><path d="M-56 -372 h20 v52 h72 v-52 h20 v56 L122 -140 H-122 L-56 -316z"/></clipPath></defs><g id=s></g></svg><div id=tex></div><div id=vig></div></div>
+<script src="scene.js"></script><script>window.seek=t=>{document.getElementById('s').innerHTML=frame(t)}</script>
