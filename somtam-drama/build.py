@@ -2,7 +2,7 @@ import html,json
 from story import *
 def prompt(e,s):
     n,cast,place,beats,dia,nar,snd,cam,light=EP[e][3][s]
-    cb="\n".join("- "+(C[c][2] if not(e==4 and s==4 and c=="ลีฟเฟิง") else "MODERN LIF FENG: the same man, 32, identical face, sharp jaw, straight brows with the thin scar cutting the left eyebrow, calm black eyes, 183 cm; short neat black hair, plain white shirt, dark trousers") for c in cast)
+    cb="\n".join("- "+(C[c][2] if not(e==4 and s==4 and c=="ลีฟเฟิง") else "MODERN LIF FENG: the same man, 32, identical face, sharp jaw, straight brows with the thin old scar cutting his right eyebrow, calm black eyes, 183 cm; short neat black hair, plain white shirt, dark trousers") for c in cast)
     show_m = any(w in (place+" ".join(beats)).lower() for w in("mortar","pestle","pound"))
     d="\n".join(f'- {(C[c][2].split(":")[0] if c in C else "SOLDIER")} says in Thai: "{t}"' for c,t in dia)
     return f"""[EP{e+1} SCENE {s+1}/5 – 10 seconds]
