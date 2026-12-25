@@ -18,7 +18,7 @@ C={
 MORTAR="THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle"
 # scene: name, cast, place(EN), beats(EN), dialogue, narrator, sound(EN), camera(EN), light(EN), thai summary
 EP=[
-("ครกทะลุฟ้า","วิวกับรถเข็นส้มตำตกลงกลางเมืองหลวงแคว้นต้าอัน ท่ามกลางคมดาบทหาร เธอเอาตัวรอดด้วยส้มตำหนึ่งครก แต่แม่ทัพกินแล้วล้มลง","ทหารตะโกนว่า \"ยาพิษ!\" ดาบทุกเล่มพุ่งเข้าหาวิว",[
+("ครกทะลุฟ้า","วิวกับรถเข็นส้มตำตกลงกลางเมืองหลวงแคว้นต้าอัน ท่ามกลางคมดาบทหาร เธอเอาตัวรอดด้วยส้มตำหนึ่งครก แต่แม่ทัพกินแล้วล้มลง","แม่ทัพทรุดลงกับพื้น ชาวเมืองตะโกนถาม \"นางทำอะไรท่าน!\" ทุกสายตาหันมาที่วิว",[
  ("ร่วงกลางวงดาบ",["วิว","ลีฟเฟิง"],"Grand stone street of an ancient Chinese fantasy capital, red lanterns, wooden shops, crowd and soldiers",
   ["blue lightning splits the sky; a modern Thai som-tam pushcart crashes onto the street in a cloud of dust","soldiers surround it with drawn swords; Wiw slowly rises from behind the cart, hair full of papaya shreds","she sees the blades, forces a nervous smile and lifts her pestle"],
   [("วิว","เอ่อ... รับส้มตำจักครกบ่จ๊ะ?")],"", "thunder crack, wood crash, swords unsheathing, crowd gasps, sudden comic silence","low-angle crash shot, then fast 180-degree arc around the ring of swords, end on close-up of her smile","dusty golden daylight with fading blue lightning glow"),
@@ -29,15 +29,15 @@ EP=[
   ["alone in the storm, she pounds the mortar three hard times","each hit makes the carved lotus glow gold brighter; lightning strikes the cart","a swirling golden-blue portal opens and swallows her and the cart"],
   [("วิว","แม่! ซ่อยข้อยแหน่!")],"สามครั้งที่สากกระทบครก... ประตูแห่งกาลเวลาก็เปิดออก","three deep echoing pestle hits, electric surge, roaring wind, reversed whoosh","extreme close-up on pestle hits, whip-tilt to the sky, then camera is pulled into the portal","strobing lightning, gold glow from below on her face"),
  ("ตำเพื่อเอาชีวิตรอด",["วิว","ลีฟเฟิง"],"The ancient Chinese capital street, soldiers around the pushcart",
-  ["Lif Feng steps forward and points his sword at the mortar","Wiw, hands trembling, starts pounding papaya, chili, lime; her rhythm becomes confident","she offers him a plate with both hands"],
-  [("ลีฟเฟิง","อาวุธประหลาดนั่น คือสิ่งใด!"),("วิว","ครกจ้ะ! ชิมก่อน ค่อยฟัน!")],"", "tense low drum that turns into the pestle rhythm, lime squeeze, crowd murmurs","over-the-shoulder along the sword blade, macro shots of chili and lime, medium shot of the offered plate","bright midday sun, sparkling lime droplets in backlight"),
+  ["Lif Feng, puzzled and serious, points his finger at the clay mortar","Wiw, hands trembling, starts pounding papaya, chili, lime; her rhythm becomes confident","she offers him a plate with both hands"],
+  [("ลีฟเฟิง","สิ่งประหลาดนั่น คืออะไร!"),("วิว","ครกจ้ะ! ชิมก่อน ค่อยว่ากัน!")],"", "tense low drum that turns into the pestle rhythm, lime squeeze, crowd murmurs","medium close-up on Lif Feng, macro shots of chili and lime, medium shot of the offered plate","bright midday sun, sparkling lime droplets in backlight"),
  ("คำแรกของแม่ทัพ",["วิว","ลีฟเฟิง"],"The ancient Chinese capital street, soldiers around the pushcart",
-  ["Lif Feng tastes one bite with chopsticks; his eyes widen","his face turns red, sweat runs, he drops the chopsticks and falls to one knee, then collapses","soldiers scream and every sword thrusts toward Wiw; freeze on her terrified face"],
-  [("ทหาร","ยาพิษ! จับนางไว้!"),("วิว","บ่แม่นพิษ! มันแค่เผ็ด!")],"", "heartbeat, ringing silence, body thud, shouting, final hard drum hit","extreme close-up on his eyes, slow-motion fall, rapid dolly-in to Wiw","high-contrast sunlight, sword reflections flashing across her face")]),
+  ["Lif Feng tastes one bite with chopsticks; his eyes widen","his cheeks turn red, sweat runs, he fans his mouth and sits down heavily on the ground","the townspeople gasp and stare at Wiw; she waves both hands; freeze on her shocked face"],
+  [("ชาวเมือง","ท่านแม่ทัพ! นางทำอะไรท่าน!"),("วิว","บ่ได้เฮ็ดหยัง! มันแค่เผ็ด!")],"", "heartbeat, ringing silence, soft armor thud, crowd gasp, final hard drum hit","extreme close-up on his eyes, slow-motion fall, rapid dolly-in to Wiw","high-contrast golden sunlight")]),
 ("พิษหรือพริก","แม่ทัพฟื้นและติดใจรสเผ็ด ส้มตำดังทั้งเมือง เว่ยจงหัวหน้าห้องเครื่องหลวงอิจฉา ส่งคนมาพังร้าน แล้ววางกับดักให้เธอต้องเข้าวัง","ราชโองการ: ถ้าไทเฮาไม่เสวยภายในสามวัน วิวต้องถูกประหาร",[
  ("แม่ทัพฟื้น",["วิว","ลีฟเฟิง"],"The ancient Chinese capital street, soldiers around the pushcart",
-  ["swords stop a hand's breadth from Wiw's neck","Lif Feng suddenly grabs a soldier's wrist and sits up, tears and sweat on his face","he snatches the plate back and keeps eating with dignity"],
-  [("ลีฟเฟิง","หยุด! ข้าแค่... ขอน้ำ... และขออีกจาน")],"", "blades freezing with a metallic ring, a gasp, comic plucked guzheng note, crowd laughter","tight close-up at the blade tip, rack focus to Lif Feng rising, medium comic hold","bright midday sun, soft dust in the air"),
+  ["the townspeople and soldiers close in around Wiw and her cart","Lif Feng suddenly raises his hand to stop them and sits up, tears and sweat on his face","he snatches the plate back and keeps eating with dignity"],
+  [("ลีฟเฟิง","หยุด! ข้าแค่... ขอน้ำ... และขออีกจาน")],"", "sudden silence, a gasp, comic plucked guzheng note, crowd laughter","tight close-up on Wiw, rack focus to Lif Feng rising, medium comic hold","bright midday sun, soft dust in the air"),
  ("ส้มตำดังทั้งเมือง",["วิว","เสี่ยวหมาน"],"Busy ancient Chinese market street, long queue at the Thai pushcart",
   ["a long line of soldiers, scholars and grandmothers fan their burning mouths and beg for more","hungry Xiaoman tries to steal a slice; Wiw catches his hand, then gives him a full plate","he ties a cloth on his head and starts shouting for customers"],
   [("วิว","หิวกะบอก บ่ต้องลัก มาซ่อยกันขาย!"),("เสี่ยวหมาน","ส้มตำจากสวรรค์มาแล้ว!")],"", "cheerful khaen mixed with Chinese flute, fast pestle rhythm, busy crowd","lateral tracking shot along the queue, snap zooms on spicy reactions, warm two-shot","golden late-morning light, colorful awnings"),

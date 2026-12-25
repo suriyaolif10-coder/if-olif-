@@ -57,7 +57,7 @@ Prop reference photo, plain light-grey studio background, front, side and top vi
 
 ตอนที่ 1: ครกทะลุฟ้า
 วิวกับรถเข็นส้มตำตกลงกลางเมืองหลวงแคว้นต้าอัน ท่ามกลางคมดาบทหาร เธอเอาตัวรอดด้วยส้มตำหนึ่งครก แต่แม่ทัพกินแล้วล้มลง
-ท้ายตอน: ทหารตะโกนว่า "ยาพิษ!" ดาบทุกเล่มพุ่งเข้าหาวิว
+ท้ายตอน: แม่ทัพทรุดลงกับพื้น ชาวเมืองตะโกนถาม "นางทำอะไรท่าน!" ทุกสายตาหันมาที่วิว
 
 ตอนที่ 2: พิษหรือพริก
 แม่ทัพฟื้นและติดใจรสเผ็ด ส้มตำดังทั้งเมือง เว่ยจงหัวหน้าห้องเครื่องหลวงอิจฉา ส่งคนมาพังร้าน แล้ววางกับดักให้เธอต้องเข้าวัง
@@ -150,15 +150,15 @@ CHARACTERS (match the reference images exactly):
 - THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
 LOCATION: The ancient Chinese capital street, soldiers around the pushcart.
 ACTION:
-0-3s: Lif Feng steps forward and points his sword at the mortar.
+0-3s: Lif Feng, puzzled and serious, points his finger at the clay mortar.
 3-7s: Wiw, hands trembling, starts pounding papaya, chili, lime; her rhythm becomes confident.
 7-10s: she offers him a plate with both hands.
 DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
-- LIF FENG says in Thai: "อาวุธประหลาดนั่น คือสิ่งใด!"
-- WIW says in Thai: "ครกจ้ะ! ชิมก่อน ค่อยฟัน!"
+- LIF FENG says in Thai: "สิ่งประหลาดนั่น คืออะไร!"
+- WIW says in Thai: "ครกจ้ะ! ชิมก่อน ค่อยว่ากัน!"
 NARRATOR: none
 SOUND: tense low drum that turns into the pestle rhythm, lime squeeze, crowd murmurs.
-CAMERA: over-the-shoulder along the sword blade, macro shots of chili and lime, medium shot of the offered plate.
+CAMERA: medium close-up on Lif Feng, macro shots of chili and lime, medium shot of the offered plate.
 LIGHT & MOOD: bright midday sun, sparkling lime droplets in backlight.
 CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
 AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
@@ -172,15 +172,15 @@ CHARACTERS (match the reference images exactly):
 LOCATION: The ancient Chinese capital street, soldiers around the pushcart.
 ACTION:
 0-3s: Lif Feng tastes one bite with chopsticks; his eyes widen.
-3-7s: his face turns red, sweat runs, he drops the chopsticks and falls to one knee, then collapses.
-7-10s: soldiers scream and every sword thrusts toward Wiw; freeze on her terrified face.
+3-7s: his cheeks turn red, sweat runs, he fans his mouth and sits down heavily on the ground.
+7-10s: the townspeople gasp and stare at Wiw; she waves both hands; freeze on her shocked face.
 DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
-- SOLDIER says in Thai: "ยาพิษ! จับนางไว้!"
-- WIW says in Thai: "บ่แม่นพิษ! มันแค่เผ็ด!"
+- SOLDIER says in Thai: "ท่านแม่ทัพ! นางทำอะไรท่าน!"
+- WIW says in Thai: "บ่ได้เฮ็ดหยัง! มันแค่เผ็ด!"
 NARRATOR: none
-SOUND: heartbeat, ringing silence, body thud, shouting, final hard drum hit.
+SOUND: heartbeat, ringing silence, soft armor thud, crowd gasp, final hard drum hit.
 CAMERA: extreme close-up on his eyes, slow-motion fall, rapid dolly-in to Wiw.
-LIGHT & MOOD: high-contrast sunlight, sword reflections flashing across her face.
+LIGHT & MOOD: high-contrast golden sunlight.
 CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
 AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
 
@@ -192,14 +192,14 @@ CHARACTERS (match the reference images exactly):
 - LIF FENG: Chinese general, 32, sharp jaw, straight brows with a very thin faint old scar crossing his left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round pale-green jade ring pendant with a red tassel at the belt
 LOCATION: The ancient Chinese capital street, soldiers around the pushcart.
 ACTION:
-0-3s: swords stop a hand's breadth from Wiw's neck.
-3-7s: Lif Feng suddenly grabs a soldier's wrist and sits up, tears and sweat on his face.
+0-3s: the townspeople and soldiers close in around Wiw and her cart.
+3-7s: Lif Feng suddenly raises his hand to stop them and sits up, tears and sweat on his face.
 7-10s: he snatches the plate back and keeps eating with dignity.
 DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
 - LIF FENG says in Thai: "หยุด! ข้าแค่... ขอน้ำ... และขออีกจาน"
 NARRATOR: none
-SOUND: blades freezing with a metallic ring, a gasp, comic plucked guzheng note, crowd laughter.
-CAMERA: tight close-up at the blade tip, rack focus to Lif Feng rising, medium comic hold.
+SOUND: sudden silence, a gasp, comic plucked guzheng note, crowd laughter.
+CAMERA: tight close-up on Wiw, rack focus to Lif Feng rising, medium comic hold.
 LIGHT & MOOD: bright midday sun, soft dust in the air.
 CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
 AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
