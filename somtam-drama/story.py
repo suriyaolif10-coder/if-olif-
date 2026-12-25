@@ -3,9 +3,9 @@ STYLE="Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, s
 NEG="No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look."
 C={
 "วิว":("นางเอก แม่ค้าส้มตำ อายุ 28","ปากไว ใจสู้ ขี้เล่น พูดไทยปนอีสาน เวลากลัวจะพูดมุก",
- "WIW: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on the cheek, a few tiny natural moles on the face, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals"),
+ "WIW: Thai Isan woman, 28, round face, warm light-tan skin, bright dark-brown eyes, soft dimple, 160 cm, sturdy natural build, black hair in a messy high bun with loose strands, held by a bamboo stick; faded indigo cotton farmer shirt with cloth knot buttons and rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown diamond-pattern mudmee silk tube skirt, brown rubber sandals"),
 "ลีฟเฟิง":("พระเอก แม่ทัพรักษานคร อายุ 32","เคร่งขรึม ซื่อตรง พูดน้อย กินเผ็ดไม่เก่งแต่ไม่ยอมรับ",
- "LIF FENG: Chinese general, 32, sharp jaw, straight brows with a thin old scar cutting his right eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt"),
+ "LIF FENG: Chinese general, 32, sharp jaw, straight brows with a very thin faint old scar crossing his left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round pale-green jade ring pendant with a red tassel at the belt"),
 "เสี่ยวหมาน":("เด็กกำพร้า ผู้ช่วยนางเอก อายุ 11","ฉลาด หิวตลอดเวลา กล้าหาญ",
  "XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic and trousers, brown rope belt, straw shoes"),
 "เว่ยจง":("ตัวร้าย หัวหน้าห้องเครื่องหลวง อายุ 50","เจ้าเล่ห์ ยิ้มเย็น กลัวเสียอำนาจ",
