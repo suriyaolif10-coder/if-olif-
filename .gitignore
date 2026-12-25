@@ -45,3 +45,8 @@ papercut-band/*.mp4
 papercut-band/*.wav
 papercut-band/paper.png
 papercut-band/test*.jpg
+garuda/img/
+garuda/audio/*.mp3
+garuda/audio/*.wav
+garuda/*.mp4
+garuda/*.jpg
