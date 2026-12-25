@@ -24,13 +24,13 @@ CONTINUITY: keep every face, hairstyle, body and costume identical to the refere
 AVOID: {NEG}"""
 def sheet(c): return f"Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. {C[c][2]}. Neutral expression, even soft light, 4K, consistent identity in all views, no text."
 def cover(e): 
-    return f'Vertical 9:16 movie poster, 4K, premium cinematic realistic. {COVER[e]}. Characters: '+"; ".join(C[c][2] for c in (["บัวคำ","หลี่เฟิง"] if e in(0,2,4) else ["บัวคำ","เว่ยจง"] if e==1 else ["บัวคำ","ไทเฮา"]))+f'. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "{TITLE}". At the bottom, white text: "ตอนที่ {e+1} {EP[e][0]}". No other text, no watermark.'
+    return f'Vertical 9:16 movie poster, 4K, premium cinematic realistic. {COVER[e]}. Characters: '+"; ".join(C[c][2] for c in (["วิว","หลี่เฟิง"] if e in(0,2,4) else ["วิว","เว่ยจง"] if e==1 else ["วิว","ไทเฮา"]))+f'. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "{TITLE}". At the bottom, white text: "ตอนที่ {e+1} {EP[e][0]}". No other text, no watermark.'
 OV=[("แนวละคร","แฟนตาซีทะลุมิติ โรแมนติกคอมเมดี้ ดราม่าครอบครัว"),
-("เรื่องย่อ","บัวคำ แม่ค้าส้มตำอีสานปากไว ใช้ครกเก่าของยายตำส้มตำกลางพายุ แล้วถูกพัดข้ามมิติไปแคว้นต้าอัน เธอต้องใช้ฝีมือเอาตัวรอดจากคมดาบ คนริษยาในวัง และโทษประหาร จนพบว่ายายของเธอเคยมาที่นี่ก่อน และรสชาติของบ้านคือกุญแจที่จะพาเธอกลับไปหาแม่"),
+("เรื่องย่อ","วิว แม่ค้าส้มตำอีสานปากไว ใช้ครกเก่าของยายตำส้มตำกลางพายุ แล้วถูกพัดข้ามมิติไปแคว้นต้าอัน เธอต้องใช้ฝีมือเอาตัวรอดจากคมดาบ คนริษยาในวัง และโทษประหาร จนพบว่ายายของเธอเคยมาที่นี่ก่อน และรสชาติของบ้านคือกุญแจที่จะพาเธอกลับไปหาแม่"),
 ("แก่นเรื่อง","รสมือของคนที่รักเรา เดินทางข้ามเวลาได้"),
 ("โลกและสถานที่","อีสานยุคปัจจุบัน: ตลาดนัดชนบท / แคว้นต้าอัน (สมมติ): ถนนเมืองหลวง ตลาดเครื่องเทศ ห้องเครื่องหลวง ท้องพระโรง คุกใต้ดิน ลานประหาร กำแพงวัง สวนบัว"),
 ("กติกาของโลก","ครกดอกบัวของยายเปิดประตูมิติได้เมื่อมีพายุและตำแรงสามครั้ง ครกแตกเมื่อไร กลับบ้านไม่ได้"),
-("เกร็ดที่ใช้เป็นปม","พริก มะละกอ และมะเขือเทศมาจากทวีปอเมริกา จีนโบราณจึงยังไม่มี บัวคำเลยต้องใช้จูอวี๋ (ผลไม้รสเผ็ดที่จีนใช้ก่อนมีพริก) กับหัวไชเท้าแทน")]
+("เกร็ดที่ใช้เป็นปม","พริก มะละกอ และมะเขือเทศมาจากทวีปอเมริกา จีนโบราณจึงยังไม่มี วิวเลยต้องใช้จูอวี๋ (ผลไม้รสเผ็ดที่จีนใช้ก่อนมีพริก) กับหัวไชเท้าแทน")]
 if __name__=='__main__':
     esc=html.escape; k=[0]; T=[]; H=[]
     def block(t,x,lab="คัดลอก"):
