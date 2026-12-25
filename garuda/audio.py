@@ -55,11 +55,14 @@ if jump+X < len(m):
     mus = np.concatenate([loop, wrap, m[X:]])
 while len(mus) < N: mus = np.concatenate([mus, m])
 mus = mus[:N]; print('loop at', round(jump/SR,2))
-mus *= 10**(-20/20)/np.sqrt((mus**2).mean())
+mus *= 10**(-26/20)/np.sqrt((mus**2).mean())
 w = int(.25*SR); lev = np.sqrt(np.convolve(voice**2, np.ones(w)/w, 'same')); g = np.clip(lev/.03,0,1)
-g = np.convolve(g, np.ones(int(.8*SR))/int(.8*SR), 'same'); duck = 1-.66*np.clip(g*1.3,0,1)     # under speech about -9 dB more
+g = np.convolve(g, np.ones(int(.8*SR))/int(.8*SR), 'same'); duck = 1-.70*np.clip(g*1.6,0,1)     # under speech about -10 dB more
 env_ = np.ones(N); f=int(2.5*SR); env_[-f:] = np.linspace(1,0,f)**1.3; env_[:SR//2] = np.linspace(.2,1,SR//2)
-mix = voice[:,None]*1.05 + mus*(duck*env_)[:,None]*1.0 + sfx*(.45+.35*duck[:,None])
+# even out and lift the voice (gentle compression, +presence)
+F = np.fft.rfft(voice); fr = np.fft.rfftfreq(N,1/SR); voice = np.fft.irfft(F*(fr>75)*(1+.45*np.exp(-((np.log2(np.maximum(fr,1)/3200))/.9)**2)), N)
+w2 = int(.06*SR); lv = np.sqrt(np.convolve(voice**2, np.ones(w2)/w2, 'same'))+1e-6; cg = np.minimum(1,(.09/lv))**.45; voice = voice*np.convolve(cg, np.ones(w2)/w2, 'same')*1.45
+mix = voice[:,None]*1.05 + mus*(duck*env_)[:,None]*1.0 + sfx*(.22+.38*duck[:,None])
 mix = np.tanh(mix*.95); mix *= .93/np.abs(mix).max()
 with wave.open(f'{HERE}/audio/mix.wav','wb') as o: o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix*32767).astype('<i2').tobytes())
 r = lambda x: 20*np.log10(np.sqrt(np.mean(x**2))+1e-9); q = slice(int(T(7)*SR), int(T(11)*SR))
