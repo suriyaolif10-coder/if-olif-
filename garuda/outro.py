@@ -2,15 +2,15 @@
 import sys, math, subprocess, wave, os, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-W,H,FPS,D = 1080,1920,30,4.5
+W,H,FPS,D = 1080,1080,30,4.5
 def rounded(im,r):
     m=Image.new('L',(im.width*3,im.height*3)); ImageDraw.Draw(m).rounded_rectangle((0,0,m.width-1,m.height-1),r*3,fill=255)
     im=im.convert('RGBA'); im.putalpha(m.resize(im.size,Image.LANCZOS)); return im
-h=rounded(Image.open('img/host.jpg').convert('RGB').resize((800,800),Image.LANCZOS),64)
-host=Image.new('RGBA',(832,832)); host.alpha_composite(rounded(Image.new('RGB',(832,832),(255,255,255)),80)); host.alpha_composite(h,(16,16))
+h=rounded(Image.open('img/host.jpg').convert('RGB').resize((600,600),Image.LANCZOS),64)
+host=Image.new('RGBA',(632,632)); host.alpha_composite(rounded(Image.new('RGB',(632,632),(255,255,255)),80)); host.alpha_composite(h,(16,16))
 L=Image.open('img/logo.jpg').convert('RGB'); s=L.width/1200
-logo=rounded(L.crop([int(v*s) for v in (105,290,1115,606)]),int(50*s)); logo=logo.resize((960,int(960*logo.height/logo.width)),Image.LANCZOS)
-yy,xx=np.mgrid[0:H,0:W]; g=np.exp(-(((xx-540)/620)**2+((yy-760)/760)**2))[...,None]
+logo=rounded(L.crop([int(v*s) for v in (105,290,1115,606)]),int(50*s)); logo=logo.resize((860,int(860*logo.height/logo.width)),Image.LANCZOS)
+yy,xx=np.mgrid[0:H,0:W]; g=np.exp(-(((xx-540)/620)**2+((yy-450)/620)**2))[...,None]
 BG=Image.fromarray((np.array([4,14,32])*(1-g)+np.array([26,46,98])*g).astype(np.uint8)).convert('RGBA')
 def back(u): u=min(1,max(0,u))-1; return 1+2.7*u**3+1.7*u*u
 def put(fr,im,cx,cy,z):
@@ -20,12 +20,12 @@ def put(fr,im,cx,cy,z):
     fr.alpha_composite(sh,(max(0,x-40),y-22)) if x>=40 else None; fr.alpha_composite(im,(max(0,x),y))
 def frame(t):
     fr=BG.copy()
-    put(fr,host,540,720+6*math.sin(t*2),back((t-.15)/.5)*(1+.012*t))
-    put(fr,logo,540,1350,back((t-.75)/.45))
+    put(fr,host,540,400+6*math.sin(t*2),back((t-.15)/.5)*(1+.012*t))
+    put(fr,logo,540,890,back((t-.75)/.45))
     q=min(1,t/.3,(D-t)/.5); return Image.blend(Image.new('RGB',(W,H)),fr.convert('RGB'),max(0,q))
 if sys.argv[1:]==['still']:
-    c=Image.new('RGB',(4*362,640))
-    for i,t in enumerate((.35,.95,2,4)): c.paste(frame(t).resize((360,640)),(i*362,0))
+    c=Image.new('RGB',(4*362,360))
+    for i,t in enumerate((.35,.95,2,4)): c.paste(frame(t).resize((360,360)),(i*362,0))
     c.save('test.jpg'); sys.exit()
 SR=48000; a=np.zeros(int(D*SR)); rng=np.random.default_rng(1)
 def add(t,x,g): i=int(t*SR); x=x[:len(a)-i]; a[i:i+len(x)]+=x*g

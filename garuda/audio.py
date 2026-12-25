@@ -1,7 +1,7 @@
-"""Narration with section gaps + synthesized score (drone, khaen-like reeds, phin plucks, drum) + SFX -> audio/mix.wav"""
+"""Isan narration + the user's instrumental (audio/music.mp3, looped) + storm SFX -> audio/mix.wav (includes the 4.5 s sign-off)"""
 import numpy as np, subprocess, wave
 from timeline import *
-SR = 44100; N = int(DUR * SR); rng = np.random.default_rng(3)
+SR = 44100; OUT = 4.5; N = int((DUR + OUT) * SR); rng = np.random.default_rng(3)
 def load(p):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout, np.float32).copy()
 v = load(NAR); voice = np.zeros(N)
@@ -32,25 +32,6 @@ def noise(d, lo, hi):
     n = int(d*SR); F = np.fft.rfft(rng.standard_normal(n)); fr = np.fft.rfftfreq(n,1/SR)
     F *= (fr>lo)*np.exp(-(fr/hi)**2); s = np.fft.irfft(F,n); return s/np.abs(s).max()
 T = lambda i: START[i]
-A = [45,57,60,62,64,67,69,72,74,76]    # A minor pentatonic
-# mood per section: (t0, t1, bpm, drum level, melody level)
-SEC = [(0,T(6)-.4,84,.8,.5),(T(6)-.4,T(13),66,.0,.55),(T(13),T(15),96,.8,.5),(T(15),T(20),66,.25,.5),(T(20),T(23),72,.4,.45),
-       (T(23),T(28),120,1.,.4),(T(28),T(29),60,.0,.4),(T(29),T(32),126,1.1,.35),(T(32),T(37),66,.1,.7),(T(37),DUR,72,.45,.8)]
-MEL = [[4,5,6,5,4,3,2,3],[6,7,6,5,4,3,4,1],[2,3,4,5,6,5,4,3],[8,7,6,5,6,4,3,1]]
-for n,(a,b,bpm,dl,ml) in enumerate(SEC):
-    L = b-a+.6; t = np.arange(int(L*SR))/SR; e = env(len(t),.8,.8)
-    for m,g in ((33,.5),(45,.35),(52,.22)): add(mus,a,np.sin(2*np.pi*hz(m)*t+.6*np.sin(2*np.pi*hz(m)*t))*e*(1+.2*np.sin(2*np.pi*.13*t)),g*.2)
-    q = 60/bpm; k = 0; x = a
-    while x < b-.2:
-        bar = MEL[(k//8+n)%4]; m = A[bar[k%8]]
-        if ml and k%2==0: add(mus,x,reed(m,q*1.9),.075*ml,-.25)
-        if ml: add(mus,x,pluck(m+(12 if k%4==3 else 0)),.11*ml,.35)
-        if ml and k%4==2: add(mus,x+q/2,pluck(A[bar[(k+1)%8]]),.07*ml,.35)
-        if dl:
-            if k%4==0: add(mus,x,drum(58,.7),.42*dl)
-            if k%4 in (2,3): add(mus,x,drum(110,.3),.2*dl)
-            if bpm>90: add(mus,x+q/2,drum(150,.18),.14*dl,.2)
-        x += q; k += 1
 def thunder(d=3.2):
     s = noise(d,25,170); t = np.arange(len(s))/SR; c = noise(d,300,5000)*np.exp(-t*14); return (s*np.exp(-t*1.5)*(1+.5*np.sin(2*np.pi*3.1*t))+.6*c)
 def whoosh(d=1.4): 
@@ -61,20 +42,25 @@ for d in (0,.13,.21,.4): add(sfx,T(13)-.15+d,noise(.07,900,6000)*np.exp(-np.lins
 add(sfx,T(13)+.3,drum(50,2),.6); add(sfx,T(13)+.2,whoosh(1.6),.16)
 add(sfx,T(23)+.9,whoosh(2.2),.25); add(sfx,T(27)+.9,thunder(3.5),.95); add(sfx,T(29)-.1,drum(45,2.5),.8); add(sfx,T(30)-.1,thunder(3),.5)
 add(sfx,T(31),drum(45,2),.6)
-for i,m in enumerate((69,72,76,81,84)): add(sfx,T(34)+.3+i*.16,pluck(m,2.4),.13)
 E1 = END[39]+.3; add(sfx,E1,drum(46,3),.8)
-for i,m in enumerate((57,64,69,72,76,81)): add(sfx,E1+i*.05,pluck(m,3.5),.16)
-# simple hall on music+sfx
-def hall(x):
-    y = x.copy()
-    for d,g in ((.031,.35),(.047,.3),(.083,.24),(.131,.18),(.21,.12)): k=int(d*SR); y[k:] += x[:-k,::-1]*g
-    return y
-mus = hall(mus); 
-w = int(.12*SR); lev = np.sqrt(np.convolve(voice**2, np.ones(w)/w, 'same')); duck = 1-.62*np.clip(lev/.06,0,1)
-duck = np.convolve(duck, np.ones(int(.35*SR))/int(.35*SR), 'same')
-fade = np.ones(N); f=int(2.2*SR); fade[-f:] = np.linspace(1,0,f)
-mix = voice[:,None]*.95 + (mus*1.15*duck[:,None] + sfx*(.5+.5*duck[:,None]))*fade[:,None]
+def stereo(p):
+    return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
+m = stereo(f'{HERE}/audio/music.mp3')
+# loop on the beat: find where the last bars best match the opening bars (onset envelope correlation)
+h = 441; mono = np.abs(m.mean(1)); en = np.sqrt((mono[:len(mono)//h*h].reshape(-1,h)**2).mean(1)); on = np.maximum(0, np.diff(en, prepend=en[0]))
+L = 800; head = on[100:100+L]-on[100:100+L].mean(); best = max(range(len(on)-2200, len(on)-L-250), key=lambda k: np.dot(on[k:k+L]-on[k:k+L].mean(), head)/(on[k:k+L].std()+1e-9))
+jump = (best-100)*h; X = int(.5*SR)                       # music time `jump` continues as time 0
+if jump+X < len(m):
+    r = np.linspace(0,1,X)[:,None]; loop = m[:jump].copy(); wrap = m[jump:jump+X]*np.sqrt(1-r)+m[:X]*np.sqrt(r)
+    mus = np.concatenate([loop, wrap, m[X:]])
+while len(mus) < N: mus = np.concatenate([mus, m])
+mus = mus[:N]; print('loop at', round(jump/SR,2))
+mus *= 10**(-20/20)/np.sqrt((mus**2).mean())
+w = int(.25*SR); lev = np.sqrt(np.convolve(voice**2, np.ones(w)/w, 'same')); g = np.clip(lev/.03,0,1)
+g = np.convolve(g, np.ones(int(.8*SR))/int(.8*SR), 'same'); duck = 1-.66*np.clip(g*1.3,0,1)     # under speech about -9 dB more
+env_ = np.ones(N); f=int(2.5*SR); env_[-f:] = np.linspace(1,0,f)**1.3; env_[:SR//2] = np.linspace(.2,1,SR//2)
+mix = voice[:,None]*1.05 + mus*(duck*env_)[:,None]*1.0 + sfx*(.45+.35*duck[:,None])
 mix = np.tanh(mix*.95); mix *= .93/np.abs(mix).max()
 with wave.open(f'{HERE}/audio/mix.wav','wb') as o: o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix*32767).astype('<i2').tobytes())
-r = lambda x: 20*np.log10(np.sqrt(np.mean(x**2))+1e-9)
-s = slice(int(T(7)*SR), int(T(10)*SR)); print('voice', round(r(voice[s]),1), 'bed', round(r((mus*1.15*duck[:,None])[s]),1), 'dur', N/SR)
+r = lambda x: 20*np.log10(np.sqrt(np.mean(x**2))+1e-9); q = slice(int(T(7)*SR), int(T(11)*SR))
+print('voice', round(r(voice[q]),1), 'music under voice', round(r((mus*duck[:,None])[q]),1), 'dur', N/SR)

@@ -1,6 +1,5 @@
-# พญาครุฑ ผู้ไม่เคยแพ้ (9:16, 2:31)
-- Images: FuzionHub Nano Banana 2.1 (jobs in `jobs.txt`); narration: ElevenLabs v4, voice "Ham - Thai Deep voice Storyteller". Media is not committed.
-- `FUZION_UID=... ./get.sh NAME JOB` downloads an image; `audio/align.json` holds line times.
-- `python3 audio.py` -> audio/mix.wav; `python3 render.py part K 4` (K=0..3) -> part_K.mp4; `./join.sh` -> garuda.mp4; `python3 render.py still T...` -> test.jpg
-- `python3 outro.py` (needs img/host.jpg, img/logo.jpg) then `./final.sh` -> garuda_final.mp4 with the channel sign-off
-- `motion.py` = layered 2.5D motion (s01, s13, s14, s15, s18); layers are cut by `tools/` (ISNet-anime + LaMa models from GitHub releases, torch 2.7 venv). `script_isan.txt` = Isan narration draft.
+# พญาครุฑ ผู้ไม่เคยแพ้ (1:1, Isan narration, 2.5D motion)
+- Images: FuzionHub Nano Banana 2.1 (`jobs.txt`, `get.sh`). Narration: Gemini TTS (voice Algenib) from `script_isan.txt`; line starts in `audio/isan.json`. Music: user's own instrumental (`audio/music.mp3`). Media is not committed.
+- `tools/`: `ana.py` masks, `cut.py`/`prep*.py`/`p16.py` layers + LaMa background fill (torch 2.7), `tts.py`/`gen.py` narration.
+- `python3 audio.py` -> audio/mix.wav; `python3 motion.py seg T0 T1 part_K.mp4` (8 equal parts); `python3 outro.py`; `./join.sh` -> garuda_isan_1x1.mp4; `python3 motion.py still T...` -> test.jpg
+- The earlier 9:16 central-Thai version is in git history.
