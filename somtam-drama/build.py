@@ -2,7 +2,7 @@ import html,json
 from story import *
 def prompt(e,s):
     n,cast,place,beats,dia,nar,snd,cam,light=EP[e][3][s]
-    cb="\n".join("- "+(C[c][2] if not(e==4 and s==4 and c=="หลี่เฟิง") else "MODERN LI FENG: the same man, 32, identical face, sharp jaw, straight brows with the thin scar cutting the left eyebrow, calm black eyes, 183 cm; short neat black hair, plain white shirt, dark trousers") for c in cast)
+    cb="\n".join("- "+(C[c][2] if not(e==4 and s==4 and c=="ลีฟเฟิง") else "MODERN LIF FENG: the same man, 32, identical face, sharp jaw, straight brows with the thin scar cutting the left eyebrow, calm black eyes, 183 cm; short neat black hair, plain white shirt, dark trousers") for c in cast)
     show_m = any(w in (place+" ".join(beats)).lower() for w in("mortar","pestle","pound"))
     d="\n".join(f'- {(C[c][2].split(":")[0] if c in C else "SOLDIER")} says in Thai: "{t}"' for c,t in dia)
     return f"""[EP{e+1} SCENE {s+1}/5 – 10 seconds]
@@ -24,7 +24,7 @@ CONTINUITY: keep every face, hairstyle, body and costume identical to the refere
 AVOID: {NEG}"""
 def sheet(c): return f"Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. {C[c][2]}. Neutral expression, even soft light, 4K, consistent identity in all views, no text."
 def cover(e): 
-    return f'Vertical 9:16 movie poster, 4K, premium cinematic realistic. {COVER[e]}. Characters: '+"; ".join(C[c][2] for c in (["วิว","หลี่เฟิง"] if e in(0,2,4) else ["วิว","เว่ยจง"] if e==1 else ["วิว","ไทเฮา"]))+f'. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "{TITLE}". At the bottom, white text: "ตอนที่ {e+1} {EP[e][0]}". No other text, no watermark.'
+    return f'Vertical 9:16 movie poster, 4K, premium cinematic realistic. {COVER[e]}. Characters: '+"; ".join(C[c][2] for c in (["วิว","ลีฟเฟิง"] if e in(0,2,4) else ["วิว","เว่ยจง"] if e==1 else ["วิว","ไทเฮา"]))+f'. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "{TITLE}". At the bottom, white text: "ตอนที่ {e+1} {EP[e][0]}". No other text, no watermark.'
 OV=[("แนวละคร","แฟนตาซีทะลุมิติ โรแมนติกคอมเมดี้ ดราม่าครอบครัว"),
 ("เรื่องย่อ","วิว แม่ค้าส้มตำอีสานปากไว ใช้ครกเก่าของยายตำส้มตำกลางพายุ แล้วถูกพัดข้ามมิติไปแคว้นต้าอัน เธอต้องใช้ฝีมือเอาตัวรอดจากคมดาบ คนริษยาในวัง และโทษประหาร จนพบว่ายายของเธอเคยมาที่นี่ก่อน และรสชาติของบ้านคือกุญแจที่จะพาเธอกลับไปหาแม่"),
 ("แก่นเรื่อง","รสมือของคนที่รักเรา เดินทางข้ามเวลาได้"),
