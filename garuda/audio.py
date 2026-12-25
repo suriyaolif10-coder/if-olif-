@@ -55,7 +55,7 @@ if jump+X < len(m):
     mus = np.concatenate([loop, wrap, m[X:]])
 while len(mus) < N: mus = np.concatenate([mus, m])
 mus = mus[:N]; print('loop at', round(jump/SR,2))
-mus *= 10**(-26/20)/np.sqrt((mus**2).mean())
+mus *= 10**(-33/20)/np.sqrt((mus**2).mean())
 w = int(.25*SR); lev = np.sqrt(np.convolve(voice**2, np.ones(w)/w, 'same')); g = np.clip(lev/.03,0,1)
 g = np.convolve(g, np.ones(int(.8*SR))/int(.8*SR), 'same'); duck = 1-.70*np.clip(g*1.6,0,1)     # under speech about -10 dB more
 env_ = np.ones(N); f=int(2.5*SR); env_[-f:] = np.linspace(1,0,f)**1.3; env_[:SR//2] = np.linspace(.2,1,SR//2)
