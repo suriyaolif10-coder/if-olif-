@@ -16,7 +16,7 @@ import sys
 t=lambda s:f'0:{int(s//60):02d}:{s%60:05.2f}'
 S=[(7,9.7,0,'เอ่อ... รับส้มตำจักครกบ่จ๊ะ?'),
 (2.5,5.2,10,'ฝนสิตกแล้ว\\Nเมือบ้านเถาะลูก!'),(5.3,8,10,'ขายเบิ่ดก่อนแม่\\Nครกยายพาเฮารวยแน่!'),
-(3.75,6,20,'แม่! ซ่อยข้อยแหน่!'),
+(4.95,7.3,20,'แม่! ซ่อยข้อยแหน่!'),
 (.45,2.75,30,'สิ่งประหลาดนั่น คืออะไร!'),(6.7,9.8,30,'ครกจ้ะ!\\Nชิมก่อน ค่อยว่ากัน!'),
 (6.12,8.1,40,'ท่านแม่ทัพ!\\Nนางทำอะไรท่าน!'),(8.15,9.95,40,'บ่ได้เฮ็ดหยัง!\\Nมันแค่เผ็ด!')]
 o='''[Script Info]
@@ -35,7 +35,7 @@ o+=f'Dialogue: 0,{t(10.15)},{t(12.4)},Tag,{{\\fad(200,300)}}หนึ่งช�
 open(sys.argv[1],'w').write(o)
 P
 f=""; m=""; i=0
-for g in 2 0 -2 0.4 0; do   # dB per scene: evens out their loudness
+for g in 2 0 -1 0.4 0; do   # dB per scene: evens out their loudness
 f+="[$i:v]trim=0:10,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps=24,setsar=1,format=yuv420p[v$i];[$i:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:10,volume=${g}dB,afade=t=in:d=0.04,afade=t=out:st=9.85:d=0.15[a$i];"; m+="[v$i][a$i]"; i=$((i+1)); done
 ffmpeg -v error -y -i ep1_s1.mp4 -i ep1_s2.mp4 -i ep1_s3.mp4 -i ep1_s4.mp4 -i $T/s5.mov -i outro916.mp4 -filter_complex "$f
 [5:v]fps=24,setsar=1,format=yuv420p[v5];[5:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-3dB[a5];
