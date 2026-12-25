@@ -1,0 +1,711 @@
+แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ
+ละครสั้น 5 ตอนจบ ตอนละ 50 วินาที
+
+
+==================== PART 1: ภาพรวมซีรีส์ ====================
+
+แนวละคร: แฟนตาซีทะลุมิติ โรแมนติกคอมเมดี้ ดราม่าครอบครัว
+
+เรื่องย่อ: บัวคำ แม่ค้าส้มตำอีสานปากไว ใช้ครกเก่าของยายตำส้มตำกลางพายุ แล้วถูกพัดข้ามมิติไปแคว้นต้าอัน เธอต้องใช้ฝีมือเอาตัวรอดจากคมดาบ คนริษยาในวัง และโทษประหาร จนพบว่ายายของเธอเคยมาที่นี่ก่อน และรสชาติของบ้านคือกุญแจที่จะพาเธอกลับไปหาแม่
+
+แก่นเรื่อง: รสมือของคนที่รักเรา เดินทางข้ามเวลาได้
+
+โลกและสถานที่: อีสานยุคปัจจุบัน: ตลาดนัดชนบท / แคว้นต้าอัน (สมมติ): ถนนเมืองหลวง ตลาดเครื่องเทศ ห้องเครื่องหลวง ท้องพระโรง คุกใต้ดิน ลานประหาร กำแพงวัง สวนบัว
+
+กติกาของโลก: ครกดอกบัวของยายเปิดประตูมิติได้เมื่อมีพายุและตำแรงสามครั้ง ครกแตกเมื่อไร กลับบ้านไม่ได้
+
+เกร็ดที่ใช้เป็นปม: พริก มะละกอ และมะเขือเทศมาจากทวีปอเมริกา จีนโบราณจึงยังไม่มี บัวคำเลยต้องใช้จูอวี๋ (ผลไม้รสเผ็ดที่จีนใช้ก่อนมีพริก) กับหัวไชเท้าแทน
+
+
+==================== PART 2: ตัวละคร ====================
+
+
+บัวคำ: นางเอก แม่ค้าส้มตำ อายุ 28 | ปากไว ใจสู้ ขี้เล่น พูดไทยปนอีสาน เวลากลัวจะพูดมุก
+--- Prompt ภาพต้นแบบ: บัวคำ ---
+Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals. Neutral expression, even soft light, 4K, consistent identity in all views, no text.
+
+
+หลี่เฟิง: พระเอก แม่ทัพรักษานคร อายุ 32 | เคร่งขรึม ซื่อตรง พูดน้อย กินเผ็ดไม่เก่งแต่ไม่ยอมรับ
+--- Prompt ภาพต้นแบบ: หลี่เฟิง ---
+Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt. Neutral expression, even soft light, 4K, consistent identity in all views, no text.
+
+
+เสี่ยวหมาน: เด็กกำพร้า ผู้ช่วยนางเอก อายุ 11 | ฉลาด หิวตลอดเวลา กล้าหาญ
+--- Prompt ภาพต้นแบบ: เสี่ยวหมาน ---
+Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes. Neutral expression, even soft light, 4K, consistent identity in all views, no text.
+
+
+เว่ยจง: ตัวร้าย หัวหน้าห้องเครื่องหลวง อายุ 50 | เจ้าเล่ห์ ยิ้มเย็น กลัวเสียอำนาจ
+--- Prompt ภาพต้นแบบ: เว่ยจง ---
+Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb. Neutral expression, even soft light, 4K, consistent identity in all views, no text.
+
+
+ไทเฮา: ไทเฮาแห่งแคว้นต้าอัน อายุ 68 | สง่า เศร้าลึก โหยหารสชาติในวัยเด็ก
+--- Prompt ภาพต้นแบบ: ไทเฮา ---
+Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. EMPRESS DOWAGER: Chinese woman, 68, elegant oval face with fine wrinkles, sad gentle eyes, silver-white hair in a high formal bun with a gold phoenix hairpin; deep plum silk robe embroidered with gold phoenixes, white jade bracelet. Neutral expression, even soft light, 4K, consistent identity in all views, no text.
+
+
+แม่ทองมา: แม่ของบัวคำ อายุ 60 | ห่วงลูก บ่นเก่ง รักลูกมาก
+--- Prompt ภาพต้นแบบ: แม่ทองมา ---
+Character reference sheet, plain light-grey studio background, photorealistic film costume test, one single person shown in 4 views: full-body front, full-body side, full-body back, and a face close-up. THONGMA: Thai Isan mother, 60, kind wrinkled tan face, short grey permed hair, small and slightly stooped; light purple floral blouse, green mudmee tube skirt, white checkered cloth on the shoulder. Neutral expression, even soft light, 4K, consistent identity in all views, no text.
+
+--- Prompt ภาพต้นแบบ: ครกของยาย ---
+Prop reference photo, plain light-grey studio background, front, side and top views, photorealistic, 4K. THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle. No text.
+
+
+==================== PART 3: โครงเรื่อง 5 ตอน ====================
+
+ตอนที่ 1: ครกทะลุฟ้า
+บัวคำกับรถเข็นส้มตำตกลงกลางเมืองหลวงแคว้นต้าอัน ท่ามกลางคมดาบทหาร เธอเอาตัวรอดด้วยส้มตำหนึ่งครก แต่แม่ทัพกินแล้วล้มลง
+ท้ายตอน: ทหารตะโกนว่า "ยาพิษ!" ดาบทุกเล่มพุ่งเข้าหาบัวคำ
+
+ตอนที่ 2: พิษหรือพริก
+แม่ทัพฟื้นและติดใจรสเผ็ด ส้มตำดังทั้งเมือง เว่ยจงหัวหน้าห้องเครื่องหลวงอิจฉา ส่งคนมาพังร้าน แล้ววางกับดักให้เธอต้องเข้าวัง
+ท้ายตอน: ราชโองการ: ถ้าไทเฮาไม่เสวยภายในสามวัน บัวคำต้องถูกประหาร
+
+ตอนที่ 3: พริกเม็ดสุดท้าย
+บัวคำเหลือพริกเม็ดเดียวและยุคนี้ไม่มีมะละกอ เธอกับหลี่เฟิงออกหาวัตถุดิบทดแทน ความรู้สึกเริ่มก่อตัว แต่เว่ยจงแอบใส่ยาพิษ
+ท้ายตอน: เข็มเงินกลายเป็นสีดำ ทุกคนหันมามองบัวคำ
+
+ตอนที่ 4: ความลับในครก
+บัวคำถูกตัดสินประหาร หลี่เฟิงหาหลักฐาน แต่คนที่หยุดดาบได้คือไทเฮา เพราะพระนางมีสากคู่กับครกใบนี้ และจำชื่อผู้หญิงที่เคยช่วยชีวิตไว้ได้
+ท้ายตอน: เว่ยจงจนมุม ชิงครกแล้วโยนลงจากกำแพงวัง ทางกลับบ้านของบัวคำกำลังจะแตก
+
+ตอนที่ 5: กลับบ้าน
+หลี่เฟิงรับครกไว้ได้ บัวคำตำส้มตำครกสุดท้ายให้ไทเฮา ประตูมิติเปิดอีกครั้ง เธอต้องเลือกระหว่างคนรักกับแม่ และพบว่าบางคำสัญญาข้ามเวลาได้
+ท้ายตอน: จบบริบูรณ์: ลูกค้าคนใหม่ที่ร้านส้มตำ หน้าเหมือนใครบางคน
+
+
+==================== PART 4: Prompt วิดีโอ 25 ฉาก ====================
+
+--- EP1 ฉาก 1: ร่วงกลางวงดาบ ---
+[EP1 SCENE 1/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Grand stone street of an ancient Chinese fantasy capital, red lanterns, wooden shops, crowd and soldiers.
+ACTION:
+0-3s: blue lightning splits the sky; a modern Thai som-tam pushcart crashes onto the street in a cloud of dust.
+3-7s: soldiers surround it with drawn swords; Buakham slowly rises from behind the cart, hair full of papaya shreds.
+7-10s: she sees the blades, forces a nervous smile and lifts her pestle.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "เอ่อ... รับส้มตำจักครกบ่จ๊ะ?"
+NARRATOR: none
+SOUND: thunder crack, wood crash, swords unsheathing, crowd gasps, sudden comic silence.
+CAMERA: low-angle crash shot, then fast 180-degree arc around the ring of swords, end on close-up of her smile.
+LIGHT & MOOD: dusty golden daylight with fading blue lightning glow.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP1 ฉาก 2: หนึ่งชั่วโมงก่อนหน้า ---
+[EP1 SCENE 2/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- THONGMA: Thai Isan mother, 60, kind wrinkled tan face, short grey permed hair, small and slightly stooped; light purple floral blouse, green mudmee tube skirt, white checkered cloth on the shoulder
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Small evening market in rural Isan, Thailand, present day, tin roofs, warm bulbs, storm clouds.
+ACTION:
+0-3s: Buakham pounds som-tam fast at her cart while rain begins.
+3-7s: her mother pulls her arm, worried, pointing at the dark sky.
+7-10s: Buakham gently pulls away and hugs the old clay mortar.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- THONGMA says in Thai: "ฝนสิตกแล้ว เมือบ้านเถาะลูก!"
+- BUAKHAM says in Thai: "ขายเบิ่ดก่อนแม่ ครกยายพาเฮารวยแน่!"
+NARRATOR: none
+SOUND: rhythmic pestle pounding, light rain on tin roof, distant thunder, market chatter.
+CAMERA: handheld medium two-shot, slow push-in to the carved lotus on the mortar.
+LIGHT & MOOD: warm tungsten bulbs against cold blue storm light.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP1 ฉาก 3: ตำสามที ฟ้าผ่าสามหน ---
+[EP1 SCENE 3/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: The same Isan market, now empty in heavy rain.
+ACTION:
+0-3s: alone in the storm, she pounds the mortar three hard times.
+3-7s: each hit makes the carved lotus glow gold brighter; lightning strikes the cart.
+7-10s: a swirling golden-blue portal opens and swallows her and the cart.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "แม่! ซ่อยข้อยแหน่!"
+NARRATOR: warm deep male Thai voice-over: "สามครั้งที่สากกระทบครก... ประตูแห่งกาลเวลาก็เปิดออก"
+SOUND: three deep echoing pestle hits, electric surge, roaring wind, reversed whoosh.
+CAMERA: extreme close-up on pestle hits, whip-tilt to the sky, then camera is pulled into the portal.
+LIGHT & MOOD: strobing lightning, gold glow from below on her face.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP1 ฉาก 4: ตำเพื่อเอาชีวิตรอด ---
+[EP1 SCENE 4/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: The ancient Chinese capital street, soldiers around the pushcart.
+ACTION:
+0-3s: Li Feng steps forward and points his sword at the mortar.
+3-7s: Buakham, hands trembling, starts pounding papaya, chili, lime; her rhythm becomes confident.
+7-10s: she offers him a plate with both hands.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- LI FENG says in Thai: "อาวุธประหลาดนั่น คือสิ่งใด!"
+- BUAKHAM says in Thai: "ครกจ้ะ! ชิมก่อน ค่อยฟัน!"
+NARRATOR: none
+SOUND: tense low drum that turns into the pestle rhythm, lime squeeze, crowd murmurs.
+CAMERA: over-the-shoulder along the sword blade, macro shots of chili and lime, medium shot of the offered plate.
+LIGHT & MOOD: bright midday sun, sparkling lime droplets in backlight.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP1 ฉาก 5: คำแรกของแม่ทัพ ---
+[EP1 SCENE 5/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+LOCATION: The ancient Chinese capital street, soldiers around the pushcart.
+ACTION:
+0-3s: Li Feng tastes one bite with chopsticks; his eyes widen.
+3-7s: his face turns red, sweat runs, he drops the chopsticks and falls to one knee, then collapses.
+7-10s: soldiers scream and every sword thrusts toward Buakham; freeze on her terrified face.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- SOLDIER says in Thai: "ยาพิษ! จับนางไว้!"
+- BUAKHAM says in Thai: "บ่แม่นพิษ! มันแค่เผ็ด!"
+NARRATOR: none
+SOUND: heartbeat, ringing silence, body thud, shouting, final hard drum hit.
+CAMERA: extreme close-up on his eyes, slow-motion fall, rapid dolly-in to Buakham.
+LIGHT & MOOD: high-contrast sunlight, sword reflections flashing across her face.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP2 ฉาก 1: แม่ทัพฟื้น ---
+[EP2 SCENE 1/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+LOCATION: The ancient Chinese capital street, soldiers around the pushcart.
+ACTION:
+0-3s: swords stop a hand's breadth from Buakham's neck.
+3-7s: Li Feng suddenly grabs a soldier's wrist and sits up, tears and sweat on his face.
+7-10s: he snatches the plate back and keeps eating with dignity.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- LI FENG says in Thai: "หยุด! ข้าแค่... ขอน้ำ... และขออีกจาน"
+NARRATOR: none
+SOUND: blades freezing with a metallic ring, a gasp, comic plucked guzheng note, crowd laughter.
+CAMERA: tight close-up at the blade tip, rack focus to Li Feng rising, medium comic hold.
+LIGHT & MOOD: bright midday sun, soft dust in the air.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP2 ฉาก 2: ส้มตำดังทั้งเมือง ---
+[EP2 SCENE 2/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+LOCATION: Busy ancient Chinese market street, long queue at the Thai pushcart.
+ACTION:
+0-3s: a long line of soldiers, scholars and grandmothers fan their burning mouths and beg for more.
+3-7s: hungry Xiaoman tries to steal a slice; Buakham catches his hand, then gives him a full plate.
+7-10s: he ties a cloth on his head and starts shouting for customers.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "หิวกะบอก บ่ต้องลัก มาซ่อยกันขาย!"
+- XIAOMAN says in Thai: "ส้มตำจากสวรรค์มาแล้ว!"
+NARRATOR: none
+SOUND: cheerful khaen mixed with Chinese flute, fast pestle rhythm, busy crowd.
+CAMERA: lateral tracking shot along the queue, snap zooms on spicy reactions, warm two-shot.
+LIGHT & MOOD: golden late-morning light, colorful awnings.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP2 ฉาก 3: รอยยิ้มของเว่ยจง ---
+[EP2 SCENE 3/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb
+LOCATION: Dark imperial palace kitchen, bronze pots, steam, rows of silent cooks.
+ACTION:
+0-3s: Wei Zhong smells a small bowl of som-tam brought by a spy and covers his nose.
+3-7s: he tastes it; his smile freezes because it is delicious.
+7-10s: he crushes the bowl in his hand and whispers an order.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- WEI ZHONG says in Thai: "ของข้างถนน จะมาแย่งที่ของข้าหรือ... พังมันซะ"
+NARRATOR: none
+SOUND: low cello drone, bubbling pots, porcelain cracking.
+CAMERA: slow dolly through steam, low-angle close-up, insert of the bowl breaking.
+LIGHT & MOOD: dim amber firelight, heavy shadows, half his face dark.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP2 ฉาก 4: ร้านพังในคืนเดียว ---
+[EP2 SCENE 4/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: The ancient Chinese market street at night, rain, broken pushcart.
+ACTION:
+0-3s: masked men smash the cart and run away into the rain.
+3-7s: Buakham kneels in the mud gathering crushed chilies; only one red chili is whole.
+7-10s: Xiaoman crawls out from under the cart hugging the clay mortar, unbroken.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- XIAOMAN says in Thai: "ข้าปกป้องครกให้ท่านแล้ว..."
+- BUAKHAM says in Thai: "ขอบใจเด้อหล่า... แค่นี้กะพอ"
+NARRATOR: none
+SOUND: rain, splintering wood, retreating footsteps, solo sad khaen.
+CAMERA: chaotic handheld, then still wide shot in the rain, slow push-in to the single chili in her palm.
+LIGHT & MOOD: cold blue moonlight, one red lantern reflecting in puddles.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP2 ฉาก 5: ราชโองการ ---
+[EP2 SCENE 5/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb
+LOCATION: The ruined stall at dawn, imperial guards in two lines.
+ACTION:
+0-3s: Wei Zhong opens a yellow scroll while guards force Buakham to kneel.
+3-7s: Li Feng steps in front of her, but Wei Zhong only smiles.
+7-10s: Buakham lifts her head, closing her fist around the last chili.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- WEI ZHONG says in Thai: "ไทเฮาไม่เสวยมาเจ็ดวัน เจ้ามีเวลาสามวัน ทำไม่ได้... หัวขาด!"
+NARRATOR: none
+SOUND: imperial gong, wind, tense strings ending on one deep drum.
+CAMERA: high-angle on the kneeling heroine, slow crane down, end on extreme close-up of her fist.
+LIGHT & MOOD: pale cold dawn, mist, yellow scroll as the only bright color.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP3 ฉาก 1: ไม่มีมะละกอ ---
+[EP3 SCENE 1/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+LOCATION: Vast imperial palace kitchen in the morning, shelves of ancient Chinese ingredients.
+ACTION:
+0-3s: Buakham searches jars and baskets faster and faster.
+3-7s: she puts the last red chili on the table, alone in the huge room.
+7-10s: Xiaoman stares at it, then at her, and swallows.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "บ่มีมะละกอ บ่มีหมากเลน พริกเหลือเม็ดเดียว... ตายแน่กู"
+NARRATOR: none
+SOUND: jars opening, echoing footsteps, ticking percussion, comic pause.
+CAMERA: fast tracking follow shot, overhead shot of one chili on a big table, close-up reaction.
+LIGHT & MOOD: soft morning light through paper windows, floating dust.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP3 ฉาก 2: ตลาดเครื่องเทศ ---
+[EP3 SCENE 2/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+LOCATION: Ancient Chinese spice market, sacks of herbs, white radishes, small red zhuyu berries.
+ACTION:
+0-3s: Buakham bites a small red zhuyu berry; her eyes light up from the heat.
+3-7s: she grabs a crisp white radish and shaves it into long strands like papaya.
+7-10s: Li Feng carries all the baskets in full armor, trying to look dignified.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "เผ็ดคือกัน! หัวไชเท้ากะแทนมะละกอได้!"
+- LI FENG says in Thai: "ข้าเป็นแม่ทัพ... ไม่ใช่คนหาบผัก"
+NARRATOR: none
+SOUND: lively market, playful pipa and khaen, crunchy radish.
+CAMERA: gliding steadicam between stalls, macro on berries, comic wide shot of the armored general with baskets.
+LIGHT & MOOD: warm sun through cloth awnings, vivid spice colors.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP3 ฉาก 3: มือจับมือ ตำจังหวะเดียวกัน ---
+[EP3 SCENE 3/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: The palace kitchen at night, only a few oil lamps.
+ACTION:
+0-3s: Li Feng tries to pound and nearly breaks everything; Buakham laughs.
+3-7s: she places her hands over his and guides a gentle rhythm.
+7-10s: they stop and look at each other a moment too long.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "เบา ๆ... ยายสอนว่า ตำให้คนกิน ต้องตำด้วยใจ"
+NARRATOR: none
+SOUND: soft steady pestle rhythm like a heartbeat, crickets, tender guzheng.
+CAMERA: close-up on the two pairs of hands, slow orbit, end in a tight two-shot.
+LIGHT & MOOD: warm oil-lamp glow, soft bokeh, deep blue night outside.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP3 ฉาก 4: เงาในห้องเครื่อง ---
+[EP3 SCENE 4/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+LOCATION: The dark palace kitchen after midnight.
+ACTION:
+0-3s: Wei Zhong pours white powder from his gold ring into Buakham's sauce jar.
+3-7s: behind a rice barrel, Xiaoman covers his own mouth.
+7-10s: a spoon falls; Wei Zhong turns; a hand grabs the boy's collar.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- WEI ZHONG says in Thai: "หนูตัวน้อย... เห็นอะไรเข้าล่ะ"
+NARRATOR: none
+SOUND: near silence, powder falling, a metal spoon clang, sharp string stab.
+CAMERA: slow creeping dolly, POV through the gap of the barrel, sudden whip pan.
+LIGHT & MOOD: single cold moonbeam, deep black shadows.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP3 ฉาก 5: อย่าเสวย! ---
+[EP3 SCENE 5/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- EMPRESS DOWAGER: Chinese woman, 68, elegant oval face with fine wrinkles, sad gentle eyes, silver-white hair in a high formal bun with a gold phoenix hairpin; deep plum silk robe embroidered with gold phoenixes, white jade bracelet
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+LOCATION: Grand throne hall with red pillars and golden screens.
+ACTION:
+0-3s: the frail Empress Dowager smells the dish and lifts her chopsticks for the first time in days.
+3-7s: Xiaoman, with torn rope on his wrists, bursts through the doors screaming.
+7-10s: Li Feng dips a silver needle in the dish; it turns black; everyone stares at Buakham.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- XIAOMAN says in Thai: "อย่าเสวย! มียาพิษ!"
+- BUAKHAM says in Thai: "ข้อยบ่ได้เฮ็ด..."
+NARRATOR: none
+SOUND: soft court music cut off, doors slamming, gasps, low rumble.
+CAMERA: slow push-in on the chopsticks, whip pan to the doors, macro on the needle blackening, dolly-zoom on Buakham.
+LIGHT & MOOD: majestic golden light that turns cold as the needle darkens.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP4 ฉาก 1: คืนสุดท้ายในคุก ---
+[EP4 SCENE 1/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Stone dungeon under the palace, straw floor, iron bars.
+ACTION:
+0-3s: Buakham sits hugging the mortar and wipes a tear.
+3-7s: Li Feng kneels outside the bars and passes her a warm steamed bun.
+7-10s: he holds her fingers through the bars, then leaves with determination.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "ข้อยยังบ่ได้ขอโทษแม่เลย..."
+- LI FENG says in Thai: "ข้าจะพาเจ้ากลับไปบอกนางเอง"
+NARRATOR: none
+SOUND: dripping water, distant guard steps, lonely khaen.
+CAMERA: static wide shot through the bars, slow push-in, close-up of their fingers.
+LIGHT & MOOD: one torch, cool stone blue with a warm orange edge.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP4 ฉาก 2: หลักฐานในแหวน ---
+[EP4 SCENE 2/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+LOCATION: Wei Zhong's private chamber before dawn, cabinets and scrolls.
+ACTION:
+0-3s: Li Feng and Xiaoman search quickly by candlelight.
+3-7s: Xiaoman opens a hidden drawer full of small packets of white powder.
+7-10s: outside, the execution drum begins; they look at each other and run.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- XIAOMAN says in Thai: "ผงนี้! ออกจากแหวนทองของมัน!"
+- LI FENG says in Thai: "กลองประหาร... ต้องไปเดี๋ยวนี้!"
+NARRATOR: none
+SOUND: paper rustling, drawer click, three deep execution drums, racing percussion.
+CAMERA: handheld follow, insert on the hidden drawer, running shot from behind.
+LIGHT & MOOD: single candle, first grey light of dawn in the window.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP4 ฉาก 3: ลานประหาร ---
+[EP4 SCENE 3/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- EMPRESS DOWAGER: Chinese woman, 68, elegant oval face with fine wrinkles, sad gentle eyes, silver-white hair in a high formal bun with a gold phoenix hairpin; deep plum silk robe embroidered with gold phoenixes, white jade bracelet
+- WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Execution square before the palace gate, silent crowd, falling petals.
+ACTION:
+0-3s: Buakham kneels; the executioner raises a wide sword; Wei Zhong smiles.
+3-7s: the sword starts to fall; a wooden pestle flies in and knocks it away.
+7-10s: the crowd parts and the Empress Dowager walks forward, hand still outstretched.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- EMPRESS DOWAGER says in Thai: "ผู้ใดกล้าแตะต้องนาง!"
+NARRATOR: warm deep male Thai voice-over: "ดาบกำลังจะตก... แต่สิ่งที่มาถึงก่อน คือสากไม้เก่า ๆ อันหนึ่ง"
+SOUND: heavy drum roll, blade cutting air, loud wooden clack, total silence.
+CAMERA: extreme low angle at the sword, slow-motion pestle spinning, long-lens reveal of the Dowager.
+LIGHT & MOOD: cold morning sun with long shadows, petals glowing in backlight.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP4 ฉาก 4: หญิงจากแดนไกล ---
+[EP4 SCENE 4/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- EMPRESS DOWAGER: Chinese woman, 68, elegant oval face with fine wrinkles, sad gentle eyes, silver-white hair in a high formal bun with a gold phoenix hairpin; deep plum silk robe embroidered with gold phoenixes, white jade bracelet
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Execution square before the palace gate, petals on the ground.
+ACTION:
+0-3s: the Dowager kneels and places her old pestle into the mortar; it fits perfectly.
+3-7s: both carved lotuses glow gold.
+7-10s: Buakham covers her mouth and cries.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- EMPRESS DOWAGER says in Thai: "หกสิบปีก่อน หญิงชื่อคำแพง ตำอาหารช่วยชีวิตข้า"
+- BUAKHAM says in Thai: "คำแพง... นั่นชื่อยายข้อย!"
+NARRATOR: none
+SOUND: soft golden hum, wind, emotional strings joined by khaen.
+CAMERA: macro of the pestle fitting, gentle orbit around the two women, close-up on tears.
+LIGHT & MOOD: sun breaks through clouds, warm gold on both faces.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP4 ฉาก 5: ครกกลางอากาศ ---
+[EP4 SCENE 5/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Top of the high palace wall above the square, strong wind.
+ACTION:
+0-3s: exposed, Wei Zhong snatches the mortar and runs up onto the wall.
+3-7s: surrounded by guards, he throws it over the edge.
+7-10s: Li Feng leaps off the wall after it; Buakham screams; freeze with both in mid-air.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- WEI ZHONG says in Thai: "ถ้าข้าพินาศ เจ้าก็อย่าหวังได้กลับ!"
+- BUAKHAM says in Thai: "บ่!!!"
+NARRATOR: none
+SOUND: running boots, wind roar, all sound drops out at the throw, one heartbeat.
+CAMERA: fast tracking up the stairs, high-angle down the wall, slow-motion leap ending in a freeze.
+LIGHT & MOOD: dramatic storm clouds gathering, hard rim light.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP5 ฉาก 1: รับไว้ได้ ---
+[EP5 SCENE 1/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Foot of the high palace wall, red silk banners.
+ACTION:
+0-3s: Li Feng catches the mortar in mid-air, grabs a silk banner with his other hand and slides down.
+3-7s: he lands on his knees in dust, the mortar safe against his chest.
+7-10s: behind him guards press Wei Zhong to the ground; Buakham runs and hugs Li Feng.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- LI FENG says in Thai: "ครกของเจ้า... หนักกว่าดาบข้าอีก"
+NARRATOR: none
+SOUND: ripping silk, heavy landing, crowd cheer, triumphant drums.
+CAMERA: vertical tracking down the banner, ground-level landing shot, circling hug shot.
+LIGHT & MOOD: sunlight bursting through clouds, floating red silk.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP5 ฉาก 2: รสของบ้าน ---
+[EP5 SCENE 2/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- EMPRESS DOWAGER: Chinese woman, 68, elegant oval face with fine wrinkles, sad gentle eyes, silver-white hair in a high formal bun with a gold phoenix hairpin; deep plum silk robe embroidered with gold phoenixes, white jade bracelet
+- XIAOMAN: Chinese orphan boy, 11, thin face, big curious eyes, gap between front teeth, hair in two small buns with frayed blue ribbon; patched beige hemp tunic, brown rope belt, straw shoes
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: Quiet palace garden pavilion beside a lotus pond.
+ACTION:
+0-3s: Buakham pounds with the reunited pestle and mortar, using the last chili.
+3-7s: the Dowager takes one bite, closes her eyes and cries while smiling.
+7-10s: she pulls Xiaoman to sit beside her and feeds him too.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- EMPRESS DOWAGER says in Thai: "รสนี้... ข้ารอมาหกสิบปี"
+- BUAKHAM says in Thai: "ยายข้อย คงดีใจหลายเด้อ"
+NARRATOR: none
+SOUND: gentle pestle rhythm, water, birds, warm strings and khaen.
+CAMERA: macro of the last chili falling into the mortar, slow push-in on the Dowager, wide shot over the lotus pond.
+LIGHT & MOOD: soft golden afternoon, reflections of water on faces.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP5 ฉาก 3: คำสัญญาใต้สายฟ้า ---
+[EP5 SCENE 3/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: The palace garden at dusk, storm and a golden-blue portal over the lotus pond.
+ACTION:
+0-3s: the mortar glows and the portal opens; wind whips their clothes.
+3-7s: Li Feng unties his jade pendant and closes her hand around it.
+7-10s: she steps backward into the light, their fingers slipping apart.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- LI FENG says in Thai: "ไปเถิด แม่เจ้ารออยู่ ข้าจะหาเจ้าให้พบ ไม่ว่ากี่ชาติ"
+- BUAKHAM says in Thai: "อย่ามาช้าเด้อ..."
+NARRATOR: none
+SOUND: wind, deep portal hum, thunder far away, love theme swelling.
+CAMERA: tight two-shot, slow-motion close-up of fingers parting, wide silhouette against the portal.
+LIGHT & MOOD: purple dusk with gold and blue portal light.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP5 ฉาก 4: แม่ ข้อยกลับมาแล้ว ---
+[EP5 SCENE 4/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- THONGMA: Thai Isan mother, 60, kind wrinkled tan face, short grey permed hair, small and slightly stooped; light purple floral blouse, green mudmee tube skirt, white checkered cloth on the shoulder
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: The Isan market at night, heavy rain, present day.
+ACTION:
+0-3s: Thongma searches in the rain with a flashlight, calling.
+3-7s: gold light flashes; Buakham stands there with the mortar in her arms.
+7-10s: she drops to her knees and hugs her mother tightly.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- BUAKHAM says in Thai: "แม่... ข้อยขอโทษ ข้อยกลับมาแล้ว"
+- THONGMA says in Thai: "ไปไสมา แม่หาเจ้าเบิ่ดคืน!"
+NARRATOR: none
+SOUND: rain, a sob, thunder fading, tender solo khaen.
+CAMERA: handheld following the flashlight, long-lens reveal, slow push-in on the hug.
+LIGHT & MOOD: blue rain with one warm bulb behind them.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+--- EP5 ฉาก 5: เผ็ด ๆ เหมือนเดิม ---
+[EP5 SCENE 5/5 – 10 seconds]
+STYLE: Premium cinematic realistic live-action film, 9:16 vertical, 4K, 24fps, shallow depth of field, natural skin texture, subtle film grain, rich but realistic color.
+CHARACTERS (match the reference images exactly):
+- BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals
+- MODERN LI FENG: the same man, 32, identical face, sharp jaw, straight brows with the thin scar cutting the left eyebrow, calm black eyes, 183 cm; short neat black hair, plain white shirt, dark trousers
+- THE MORTAR: old dark-brown clay Isan mortar with a lotus flower carved on its side, and a worn tamarind-wood pestle
+LOCATION: A small bright som-tam shop in Isan, months later; on the wall an old black-and-white photo of a grandmother wearing a Chinese phoenix hairpin.
+ACTION:
+0-3s: Buakham pounds som-tam; the jade pendant around her neck begins to glow.
+3-7s: a customer's shadow falls on the table; she looks up and freezes.
+7-10s: it is a man with LI FENG's exact face and eyebrow scar, short modern hair, plain white shirt, smiling; story-justified modern look.
+DIALOGUE (natural Thai voices, clear lip-sync, no other speech):
+- LI FENG says in Thai: "ส้มตำหนึ่งจาน... เผ็ด ๆ เหมือนเดิม"
+- BUAKHAM says in Thai: "...มาช้าเด้อ อ้าย"
+NARRATOR: warm deep male Thai voice-over: "บางรสชาติ... รอได้ข้ามกาลเวลา"
+SOUND: shop ambience, pestle stopping mid-beat, soft chime, love theme resolving.
+CAMERA: close-up on the glowing pendant, tilt up to her eyes, over-shoulder reveal of him, slow pull back to a wide final shot.
+LIGHT & MOOD: bright warm morning, soft lens glow.
+CONTINUITY: keep every face, hairstyle, body and costume identical to the reference images and the previous scene; one continuous 10-second shot sequence.
+AVOID: No on-screen text, no subtitles, no watermark, no extra fingers, no face change, no costume change, no cartoon look.
+
+
+==================== PART 5: Prompt ภาพปก 9:16 ====================
+
+--- ปกตอนที่ 1: ครกทะลุฟ้า ---
+Vertical 9:16 movie poster, 4K, premium cinematic realistic. Buakham rising behind a crashed som-tam pushcart ringed by drawn swords, blue lightning, Li Feng facing her. Characters: BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals; LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ". At the bottom, white text: "ตอนที่ 1 ครกทะลุฟ้า". No other text, no watermark.
+
+--- ปกตอนที่ 2: พิษหรือพริก ---
+Vertical 9:16 movie poster, 4K, premium cinematic realistic. Buakham kneeling in the rain at night holding one red chili, Wei Zhong's cold smile looming in the smoke above. Characters: BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals; WEI ZHONG: Chinese head palace chef, 50, gaunt face, narrow eyes, thin black goatee with a grey streak, tall and lean; burgundy silk robe with black trim, tall black gauze hat, gold ring on right thumb. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ". At the bottom, white text: "ตอนที่ 2 พิษหรือพริก". No other text, no watermark.
+
+--- ปกตอนที่ 3: พริกเม็ดสุดท้าย ---
+Vertical 9:16 movie poster, 4K, premium cinematic realistic. Buakham and Li Feng hands together on the pestle by oil lamp, a blackened silver needle in the foreground. Characters: BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals; LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ". At the bottom, white text: "ตอนที่ 3 พริกเม็ดสุดท้าย". No other text, no watermark.
+
+--- ปกตอนที่ 4: ความลับในครก ---
+Vertical 9:16 movie poster, 4K, premium cinematic realistic. Buakham kneeling at the execution square, the Empress Dowager behind her raising an old wooden pestle, golden glow. Characters: BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals; EMPRESS DOWAGER: Chinese woman, 68, elegant oval face with fine wrinkles, sad gentle eyes, silver-white hair in a high formal bun with a gold phoenix hairpin; deep plum silk robe embroidered with gold phoenixes, white jade bracelet. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ". At the bottom, white text: "ตอนที่ 4 ความลับในครก". No other text, no watermark.
+
+--- ปกตอนที่ 5: กลับบ้าน ---
+Vertical 9:16 movie poster, 4K, premium cinematic realistic. Buakham and Li Feng reaching for each other's fingers before a golden-blue portal over a lotus pond. Characters: BUAKHAM: Thai Isan woman, 28, round face, warm tan skin, bright dark-brown eyes, dimple on left cheek, small mole under right eye, 160 cm, sturdy slim build, black hair in a messy high bun held by a bamboo stick; faded indigo cotton farmer shirt with rolled sleeves, red-and-white checkered cloth tied at the waist, dark brown mudmee silk tube skirt, brown rubber sandals; LI FENG: Chinese general, 32, sharp jaw, straight brows with a thin scar cutting the left eyebrow, calm black eyes, 183 cm, broad shoulders, long black hair in a topknot with a small silver crown; midnight-blue robe under black-and-silver lamellar armor, dark red cape, round white jade pendant on a red cord at the belt. Dramatic rim light, rich contrast, clear empty space at the top and bottom for text. Thai title text at the top, bold gold letters with dark red outline, spelled exactly: "แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ". At the bottom, white text: "ตอนที่ 5 กลับบ้าน". No other text, no watermark.
+
+
+==================== PART 6: แคปชันเฟซบุ๊ก ====================
+
+--- แคปชันเปิดตัวซีรีส์ ---
+🌶️ ตำสามที ฟ้าผ่าสามหน... แม่ค้าส้มตำอีสานทะลุมิติไปโผล่กลางวงดาบจีนโบราณ!
+
+มีแค่ครกของยาย พริกหนึ่งกำมือ กับปากที่ไวกว่าดาบ
+เธอจะเอาชีวิตรอด ชนะใจแม่ทัพ และหาทางกลับบ้านไปหาแม่ได้ไหม?
+
+🎬 ละครสั้น 5 ตอนจบ ตอนละ 50 วินาที
+👉 กดติดตามไว้ จะได้ไม่พลาดตอนต่อไป
+
+(ภาพและเสียงสร้างด้วย AI เป็นเรื่องแต่ง แคว้นต้าอันไม่มีอยู่จริง)
+#แม่ค้าส้มตำทะลุมิติ #ละครสั้น #ทะลุมิติ #จีนโบราณ #ส้มตำ #อีสาน #ลีฟไงจะใครเล่า
+
+--- แคปชันตอนที่ 1 ---
+🎬 แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ
+ตอนที่ 1/5: ครกทะลุฟ้า
+
+โผล่มากลางวงดาบ สิ่งเดียวที่คิดออกคือ... "รับส้มตำจักครกบ่จ๊ะ?" 😅
+
+แม่ทัพกินคำแรกแล้วล้มทั้งยืน! พิษหรือพริก?
+💬 ถ้าเป็นคุณ จะตำเมนูอะไรเอาชีวิตรอด?
+
+(ภาพและเสียงสร้างด้วย AI)
+#แม่ค้าส้มตำทะลุมิติ #ละครสั้น #ทะลุมิติ #จีนโบราณ #ลีฟไงจะใครเล่า
+
+--- แคปชันตอนที่ 2 ---
+🎬 แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ
+ตอนที่ 2/5: พิษหรือพริก
+
+แม่ทัพฟื้นแล้ว... ขออีกจาน 🌶️
+แต่ยิ่งขายดี ยิ่งมีคนอยากให้หายไป
+
+ร้านพังในคืนเดียว เหลือพริกเม็ดเดียว กับเวลาสามวันก่อนหัวขาด!
+💬 ใครสั่งพังร้าน ทายซิ?
+
+(ภาพและเสียงสร้างด้วย AI)
+#แม่ค้าส้มตำทะลุมิติ #ละครสั้น #ทะลุมิติ #จีนโบราณ #ลีฟไงจะใครเล่า
+
+--- แคปชันตอนที่ 3 ---
+🎬 แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ
+ตอนที่ 3/5: พริกเม็ดสุดท้าย
+
+ไม่มีมะละกอ ไม่มีมะเขือเทศ พริกเหลือเม็ดเดียว
+แต่แม่ค้าอีสานไม่เคยยอมแพ้!
+
+แล้วทำไม... เข็มเงินถึงกลายเป็นสีดำ? 😱
+💬 ทีมแม่ทัพถือตะกร้าผัก ยกมือขึ้น!
+
+(ภาพและเสียงสร้างด้วย AI)
+#แม่ค้าส้มตำทะลุมิติ #ละครสั้น #ทะลุมิติ #จีนโบราณ #ลีฟไงจะใครเล่า
+
+--- แคปชันตอนที่ 4 ---
+🎬 แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ
+ตอนที่ 4/5: ความลับในครก
+
+ดาบกำลังจะตกลงบนคอ... แต่ไทเฮากลับขว้างสากมาช่วย!
+
+ชื่อที่พระนางจำมาตลอดหกสิบปี คือชื่อของใครบางคนในครอบครัวบัวคำ 🥺
+💬 เดาได้ไหมว่าคุณยายเคยไปที่ไหนมา?
+
+(ภาพและเสียงสร้างด้วย AI)
+#แม่ค้าส้มตำทะลุมิติ #ละครสั้น #ทะลุมิติ #จีนโบราณ #ลีฟไงจะใครเล่า
+
+--- แคปชันตอนที่ 5 ---
+🎬 แม่ค้าส้มตำ ทะลุมิติ ไปยุคจีนโบราณ
+ตอนที่ 5 (ตอนจบ): กลับบ้าน
+
+ข้างหน้าคือคนที่รัก ข้างหลังคือแม่ที่รออยู่
+เธอมีเวลาเลือกแค่ชั่วฟ้าแลบ ⚡
+
+ตอนจบที่จะทำให้คุณอยากกลับไปกอดแม่ และอยากกินส้มตำทันที 🌶️❤️
+💬 อยากให้มีภาค 2 ไหม พิมพ์ "ต่อ"
+
+(ภาพและเสียงสร้างด้วย AI)
+#แม่ค้าส้มตำทะลุมิติ #ละครสั้น #ทะลุมิติ #จีนโบราณ #ลีฟไงจะใครเล่า
