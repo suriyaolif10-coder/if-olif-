@@ -3,3 +3,4 @@
 - `FUZION_UID=... ./get.sh NAME JOB` downloads an image; `audio/align.json` holds line times.
 - `python3 audio.py` -> audio/mix.wav; `python3 render.py part K 4` (K=0..3) -> part_K.mp4; `./join.sh` -> garuda.mp4; `python3 render.py still T...` -> test.jpg
 - `python3 outro.py` (needs img/host.jpg, img/logo.jpg) then `./final.sh` -> garuda_final.mp4 with the channel sign-off
+- `motion.py` = layered 2.5D motion (s01, s13, s14, s15, s18); layers are cut by `tools/` (ISNet-anime + LaMa models from GitHub releases, torch 2.7 venv). `script_isan.txt` = Isan narration draft.
