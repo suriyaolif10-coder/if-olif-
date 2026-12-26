@@ -97,11 +97,14 @@ def sprite(b,q,x,y,s,deg=0,flip=False,sy=1.):
     R=int(max(h,w)*s*.75)+2; x0,y0=int(x)-R,int(y)-R; a,c=max(0,x0),max(0,y0); e,f=min(W,x0+2*R),min(H,y0+2*R)
     if e<=a or f<=c: return
     M=cv2.getRotationMatrix2D((w/2,h/2),deg,s); M[1]*=sy; M[0,2]+=R-w/2; M[1,2]+=R-h/2*sy; o=cv2.warpAffine(q,M,(2*R,2*R),flags=cv2.INTER_AREA if s<.6 else cv2.INTER_LINEAR)[c-y0:f-y0,a-x0:e-x0].astype(np.float32); al=o[...,3:]/255; b[c:f,a:e]=b[c:f,a:e]*(1-al)+o[...,:3]
-def bees(b,v,t,N,cx,cy,rx,ry,s,sp=1.,seed=0):
+def bees(b,v,t,N,cx,cy,rx,ry,s,sp=1.,seed=0,face=None):
     r=random.Random(seed); q=bee_sprite()
     for i in range(N):
         p=r.uniform(0,6.28); w=r.uniform(.7,1.5)*sp; k=r.uniform(.6,1); f=lambda t:(cx+rx*k*cos(t*w+p)+30*sin(t*3.1+p*5),cy+ry*k*sin(t*w*1.3+p*2)+18*sin(t*5+p))
-        x,y=f(t); x2=f(t+.05)[0]; X,Y=v.out(x,y); sprite(b,q,X,Y,s*r.uniform(.75,1.15)/v.k,10*sin(t*4+p),x2>x,.9+.12*sin(t*47+p))
+        x,y=f(t); x2=f(t+.05)[0]
+        if face:                                     # keep them off the face
+            fx,fy,fr=face; d=max(1,math.hypot(x-fx,y-fy)); k_=max(d,fr+.25*min(d,fr))/d; x,y=fx+(x-fx)*k_,fy+(y-fy)*k_
+        X,Y=v.out(x,y); sprite(b,q,X,Y,s*r.uniform(.75,1.15)/v.k,10*sin(t*4+p),x2>x,.9+.12*sin(t*47+p))
 def cloud(b,v,P):
     P=[(*v.out(x,y),r/v.k) for x,y,r in P if r>2]
     if not P: return
@@ -128,7 +131,7 @@ def clouds(L,t,a=12): return [mv(x,y,rx,ry,a*sin(t*.8+i*1.7),a*.6*sin(t*.63+i*2.
 def s01(t):
     p=on('v2',t); q=on('v3',t); pt_=ss((t-AT['v3']-.2)/.8) if t<200 else ss((t-AT['v37'])/1.); wv=sin(t*2.1)
     o=[rot(1030,560,330,330,1030,740,3.2*sin(t*1.05)),sc(1030,880,260,220,1+.014*sin(t*1.7),1.0)]+crowd(t,[(100,1930,80),(235,1880,70),(470,1840,90),(590,1800,90),(750,1790,90),(640,1980,90),(1360,1790,90),(1700,1800,80),(1830,1880,80),(1960,1930,90)],16)+[mv(330,1800,130,130,9*sin(t*5),4*sin(t*7)),mv(1590,1770,150,150,8*sin(t*4.4),5*sin(t*6.1)),mv(1490,1920,140,70,14*sin(t*3),0)]+clouds([(240,160,260,220),(1800,180,300,220),(200,900,260,260),(1850,800,260,260)],t)
-    def d(b,v,X,Y): limb(b,'s01','arm',v,X,Y,(-16+16*pt_+5*wv,-24+24*pt_+9*sin(t*2.1-.7))); bees(b,v,t,9,1030,520,700,260,.72,.7,1)
+    def d(b,v,X,Y): limb(b,'s01','arm',v,X,Y,(-16+16*pt_+5*wv,-24+24*pt_+9*sin(t*2.1-.7))); bees(b,v,t,9,1030,520,700,260,.72,.7,1,(1040,540,300))
     return o,d
 def s02(t):
     s=talk('S',t); e=talk('E',t); r=1.9*sin(t*1.3)
@@ -140,7 +143,7 @@ def s03(t):
 def s04(t):
     k=talk('K',t); a=on('c1',t,.6); kb=on('c0',t); f=9*sin(t*1.1); o=[rot(570,1060,260,270,480,1240,2.6*sin(t*1.1)-4*k),mv(740,1330,170,200,0,5*sin(t*1.7)-12*kb*(.5+.5*sin(t*2.4))),rot(1500,330,220,380,1510,520,2.4*sin(t*1.2)+3*a*sin(t*2)),mv(1600,650,560,560,0,f),mv(960,1580,90,80,8*sin(t*2.3),0)]
     def d(b,v,X,Y): 
-        glow(b,v,1500,620,520,.10+.05*sin(t*1.7)+.13*a,(255,214,130)); limb(b,'s04','arm',v,X,Y,(4*sin(t*1.3)+a*(-6+12*sin(t*1.9)),5*sin(t*1.3-.7)+a*13*sin(t*1.9-.8))); r=random.Random(2)
+        limb(b,'s04','arm',v,X,Y,(4*sin(t*1.3)+a*(-6+12*sin(t*1.9)),5*sin(t*1.3-.7)+a*13*sin(t*1.9-.8))); glow(b,v,1500,620,520,.07+.04*sin(t*1.7)+.08*a,(255,214,130)); r=random.Random(2)
         for _ in range(int(26*(.3+a))): p,q=r.random(),r.random(); u=(t*.22+p)%1; x,y=v.out(1330-760*u+260*(q-.5)*u,850+520*u+300*(q-.5)*u); s=(2+4*q)*abs(sin(t*3+p*9)); cv2.circle(b,pt((x,y)),int(s*16),(255,226,150),-1,cv2.LINE_AA,4)
     return o,d
 def s05(t):
@@ -174,7 +177,7 @@ def s10(t):
     m=on('g0',t,.2); f=on('g1',t,.2); k=on('f2',t,.2); M=talk('M',t); F=talk('F',t); jm=m*abs(sin(t*6)); jf=f*abs(sin(t*5.2)); P=[(70,1130,60),(180,1130,60),(310,1130,60),(430,1130,60),(560,1150,60),(690,1130,55),(90,1460,110),(290,1360,100),(410,1290,80)]
     o=crowd(t,P,18,1.2)+[rot(720,1300,190,190,680,1420,4*sin(t*1.5)+9*M*sin(t*13)),rot(730,1160,190,100,700,1230,5*sin(t*3.1)),mv(700,1500,330,420,0,-16*jm),mv(1420,1500,330,420,0,-20*jf),rot(1370,1290,210,170,1370,1420,2.5*sin(t*1.3)+5*F*sin(t*9)),sc(1370,1560,170,170,1+.03*sin(t*2.2)+.05*F,1+.02*sin(t*2.2)),mv(1590,1590,110,120,5*sin(t*2.1),7*sin(t*2.1)),rot(1030,470,120,190,1030,570,2*sin(t*1.2)+4*k*sin(t*5)),rot(1140,730,70,130,1110,610,5*sin(t*1.4))]+[mv(x,1080,70,90,0,-12*hop(t,x*.01,1.4)) for x in range(1370,2040,95)]+[mv(x,y,120,150,10*sin(t*3+x),8*sin(t*4+y)) for x,y in((1580,1220),(1780,1220),(1930,1250),(1680,1420))]+[mv(x,y,130,45,6*sin(t*5+x),5*sin(t*6+x)) for x,y in((230,930),(570,930),(730,890),(1640,930),(1850,930))]
     def d(b,v,X,Y):
-        limb(b,'s10','arm',v,X,Y,(4*sin(t*1.7)+k*(4+17*sin(t*5)),)); limb(b,'s10','spear',v,X,Y,(3*sin(t*1.9)+m*(-6+13*sin(t*6.3)),)); limb(b,'s10','frog',v,X,Y,(5*sin(t*1.6)+f*(16+15*sin(t*7)),)); bees(b,v,t,12,1000,330,950,210,.85,.8,2)
+        limb(b,'s10','arm',v,X,Y,(4*sin(t*1.7)+k*(4+17*sin(t*5)),)); limb(b,'s10','spear',v,X,Y,(3*sin(t*1.9)+m*(-6+13*sin(t*6.3)),)); limb(b,'s10','frog',v,X,Y,(5*sin(t*1.6)+f*(16+15*sin(t*7)),)); bees(b,v,t,12,1000,330,950,210,.85,.8,2,(1030,480,210))
     return o,d
 def s11(t):
     w=2.6*pi/2; q=t*w; st=sin(q); u=(t-AT['v24']); P=[(470,1590,110),(630,1560,130),(780,1540,110),(250,1660,90),(300,1740,110),(440,1810,90),(590,1890,100),(760,1890,110),(1030,1890,120),(1260,1890,100),(1450,1880,100),(1270,1120,80),(1410,1140,80),(1510,1170,75),(1600,1160,60),(1670,1200,80)]
@@ -209,7 +212,7 @@ def s15(t):
         # the face: squash the open mouth and shake the head inside the body layer
         fx=1025+root[3]; fy=690+root[4]; k=.62+.6*max(T_,.3+.25*sin(t*9)); r=v.roi(fx-150,fy-60,fx+130,fy+80); X2=X.copy(); Y2=Y.copy()
         if r: x,y=X[r],Y[r]; w=1-SS((np.sqrt(((x-fx)/115)**2+((y-fy)/62)**2)-.45)/.55); Y2[r]=y+w*((y-(fy-22))/k+(fy-22)-y)
-        limb(b,'s15','shin',v,X,Y,(17*sin(t*7.2),),root); limb(b,'s15','body',v,X2,Y2,(),root); limb(b,'s15','armL',v,X,Y,(8+13*sin(t*6.3),16*sin(t*9)),root); limb(b,'s15','armR',v,X,Y,(-8-13*sin(t*6.3+.9),-16*sin(t*9+.7)),root); bees(b,v,t,17,1010,420,430,270,.95,2.1,9)
+        limb(b,'s15','shin',v,X,Y,(17*sin(t*7.2),),root); limb(b,'s15','body',v,X2,Y2,(),root); limb(b,'s15','armL',v,X,Y,(8+13*sin(t*6.3),16*sin(t*9)),root); limb(b,'s15','armR',v,X,Y,(-8-13*sin(t*6.3+.9),-16*sin(t*9+.7)),root); bees(b,v,t,14,1010,470,470,330,.85,2.1,9,(1020+root[3],620+root[4],215))
     return clouds([(300,300,330,220),(250,1000,330,300),(1750,900,330,330),(1750,250,300,200),(500,1850,450,200),(1600,1800,450,220)],t,18),d
 def s16(t):
     k=talk('K',t); T_=talk('T',t); ko=max(on('h0',t),on('h2',t)); to=max(on('h1',t),on('h3',t)); st=sin(t*2.); la=on('h3',t)
