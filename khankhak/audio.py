@@ -63,11 +63,21 @@ def section(t0,t1,mood,seed):
             if t+i*q<t1: d=q*(3.9 if mood in('slow','dark') else 1.85); add(mus,t+i*q,khaen(A,d)+.8*khaen(A+7,d)+(.6*khaen(A+12,d) if mood!='dark' else 0),.085,-.3)
         if mood=='dark': add(mus,t,drum(52,1.6),.35)
         t+=8*q; bar+=1
-for j,(a,im,k) in enumerate(SC):
-    b=SC[j+1][0] if j+1<len(SC) else DUR+.2; section(a+(0 if j else .1),b,MOOD.get(im,'mid') ,k)
-sm=int(.035*SR); dl=np.zeros_like(mus)
-for d,g in((.031,.22),(.047,.18),(.083,.13),(.127,.09)): n=int(d*SR); dl[n:]+=mus[:-n,::-1]*g
-mus=mus+dl; mus*=10**(-29/20)/np.sqrt((mus**2).mean())
+MUSIC=f'{HERE}/../garuda/audio/music.mp3'            # the user's instrumental, same as the Garuda clip; without the file the synthesised band plays
+import os
+if os.path.exists(MUSIC):
+    m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',MUSIC,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
+    h=441; mono=np.abs(m.mean(1)); en=np.sqrt((mono[:len(mono)//h*h].reshape(-1,h)**2).mean(1)); on=np.maximum(0,np.diff(en,prepend=en[0])); L=800; hd=on[100:100+L]-on[100:100+L].mean()
+    best=max(range(len(on)-2200,len(on)-L-250),key=lambda k:np.dot(on[k:k+L]-on[k:k+L].mean(),hd)/(on[k:k+L].std()+1e-9)); jump=(best-100)*h; X=SR//2; r_=np.linspace(0,1,X)[:,None]
+    wrap=m[jump:jump+X]*np.sqrt(1-r_)+m[:X]*np.sqrt(r_); mus=m[:jump].copy()              # loop on the beat as often as needed
+    while len(mus)<N: mus=np.concatenate([mus,wrap,m[X:jump]])
+    mus=mus[:N]*10**(-32/20)/np.sqrt((mus[:N]**2).mean()); print('loop',round(jump/SR,2))
+else:
+    for j,(a,im,k) in enumerate(SC):
+        b=SC[j+1][0] if j+1<len(SC) else DUR+.2; section(a+(0 if j else .1),b,MOOD.get(im,'mid') ,k)
+    sm=int(.035*SR); dl=np.zeros_like(mus)
+    for d,g in((.031,.22),(.047,.18),(.083,.13),(.127,.09)): n=int(d*SR); dl[n:]+=mus[:-n,::-1]*g
+    mus=mus+dl; mus*=10**(-29/20)/np.sqrt((mus**2).mean())
 def whoosh(d=1.4,lo=250,hi=2600): s=noise(d,lo,hi); t=np.linspace(0,1,len(s)); return s*np.sin(np.pi*t**.7)**2
 def thunder(d=3.): s=noise(d,25,170); t=np.arange(len(s))/SR; return s*np.exp(-t*1.5)+.5*noise(d,300,5000)*np.exp(-t*14)
 def croak(f=95,d=.32): t=np.arange(int(d*SR))/SR; p=np.maximum(0,np.sin(2*np.pi*f*.5*t))**4; return p*np.sin(2*np.pi*(f*7)*t+2*np.sin(2*np.pi*f*t))*np.sin(np.pi*t/d)**.7
@@ -89,7 +99,7 @@ for a,im,k in SC:
     if im=='s07': add(sfx,a,thunder(),.55); add(sfx,AT['e0']-.2,thunder(),.7)
     if im=='s12': [add(sfx,u,SLAP,.12,-.5) for u in np.arange(a,AT['e1'],.13)]
 add(sfx,EN['v4']+.25,drum(48,2.2),.8); add(sfx,EN['v4']+.2,whoosh(1.2),.14); add(sfx,AT['v14']+1.6,whoosh(1.8,900,6000),.12)
-w=int(.25*SR); lev=np.sqrt(np.convolve(voice**2,np.ones(w)/w,'same')); g=np.clip(lev/.03,0,1); g=np.convolve(g,np.ones(int(.7*SR))/int(.7*SR),'same'); duck=1-.58*np.clip(g*1.5,0,1)
+w=int(.25*SR); lev=np.sqrt(np.convolve(voice**2,np.ones(w)/w,'same')); g=np.clip(lev/.03,0,1); g=np.convolve(g,np.ones(int(.7*SR))/int(.7*SR),'same'); duck=1-.66*np.clip(g*1.5,0,1)
 fade=np.ones(N); f=int(.6*SR); q=int((DUR+.2)*SR); fade[q-f:q]=np.linspace(1,0,f); fade[q:]=0; ov=np.zeros((N,2))
 o=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{HERE}/../garuda/audio/mix.wav','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2)[-int(OUT*SR):].astype(float); ov[int(DUR*SR):int(DUR*SR)+len(o)]=o[:N-int(DUR*SR)]   # sign-off sound of the Garuda clip
 mix=voice[:,None]*1.1+(mus+0)*(duck*fade)[:,None]+sfx*(.20+.32*duck*fade)[:,None]*fade[:,None]+ov*.8
