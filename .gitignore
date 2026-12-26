@@ -56,3 +56,7 @@ somtam-drama/cast/
 somtam-drama/clips/
 khankhak/audio/
 khankhak/img/
+
+khankhak/layers/
+khankhak/*.mp4
+khankhak/*.jpg
