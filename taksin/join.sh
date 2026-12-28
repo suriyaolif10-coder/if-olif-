@@ -1,7 +1,7 @@
 #!/bin/bash
-# render 4 parts at a time, join, add the sign-off and the sound
+# render 4 parts at a time, join, add the sign-off and the sound  (join.sh DIR reuse = only join the parts already in DIR)
 cd "$(dirname "$0")"; T=${1:?work dir}; mkdir -p $T; D=$(python3 timeline.py | tail -1); N=16
-python3 - $D $N <<'P' | xargs -P 4 -L 1 sh -c 'python3 film.py seg $1 $2 '"$T"'/p$0.mp4'
+[ -n "$2" ] || python3 - $D $N <<'P' | xargs -P 4 -L 1 sh -c 'python3 film.py seg $1 $2 '"$T"'/p$0.mp4'
 import sys
 d,n=float(sys.argv[1]),int(sys.argv[2]); c=[round(d*30*i/n)/30 for i in range(n+1)]
 for i in range(n): print(f'{i:02d}',c[i],c[i+1])

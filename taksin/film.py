@@ -282,7 +282,16 @@ def s12(c,t,u):
             part(c,path([(420,752),(640,752),(650,800),(640,822),(420,822),(410,800)]),hx('7a1c24')); part(c,path([(414,744),(646,744),(646,758),(414,758)]),GOLD)
             fig(c,516,752,2.15,dict(lean=0,head=0,hF=88,kF=88,hB=78,kB=80,aF=34,eF=46,aB=24,eB=54),'king',1,t,itF=('sword',172),root=True)
             for i in range(8): f=1 if i<4 else -1; x=(60+i*92) if i<4 else (1020-(i-4)*92); b=4*max(0,sin(t*1.1+i*.5)); fig(c,x,1010+(i%2)*26,1.12,dict(lean=24+b,head=12,hF=96,kF=150,hB=84,kB=146,aF=86,eF=58,aB=80,eB=60),('sol','wom','sol2','old')[i%4],f,t)
-        petals(c,t)
+        portrait(c,t); petals(c,t)
+KIMG=skia.Image.open(f'{HERE}/img/king.webp') if __import__('os').path.exists(f'{HERE}/img/king.webp') else None   # portrait supplied by the user; not in git
+KT=AT['d2']+3.0
+def portrait(c,t):
+    """the supplied portrait fades in on "...becomes King Taksin the Great", slow push-in, lamp glow, falling gold petals"""
+    a=ss((t-KT)/.9)
+    if a<=0 or KIMG is None: return
+    k=t-KT; c.save(); c.translate(0,lift('s12',t)-50); z=1.0+.014*k; w=1080*z; q=w/1296; x=540-w/2; y=-330*(z-1)
+    c.drawImageRect(KIMG,skia.Rect.MakeXYWH(x,y,w,1616*q),skia.SamplingOptions(skia.CubicResampler.Mitchell()),P((0,0,0),a))
+    glow(c,x+206*q,y+335*q,330+16*sin(t*9)+10*sin(t*23),(255,170,70),(.30+.05*sin(t*11))*a); glow(c,540,y+330*q,620,(255,190,90),.35*(1-ss(k/1.8))*a); c.restore()
 def petals(c,t):
     r=random.Random(5)
     for i in range(40): x=(r.random()*1140+40*sin(t+i))%1140-30; y=(r.random()*1100+t*r.uniform(50,110))%1140-30; c.save(); c.translate(x,y); c.rotate(t*70*r.uniform(-1,1)+i*40); c.drawOval(skia.Rect.MakeXYWH(-8,-4,16,4+5*abs(sin(t*2+i))),P((255,214,110),.9)); c.restore()
@@ -338,6 +347,9 @@ def lift(im,t):                                  # keep the action above the sub
     return LIFT[im]
 SURF=skia.Surface(W,H)
 def paint(im,t): c=SURF.getCanvas(); c.clear(skia.ColorBLACK); c.save(); st.fl=1; c.translate(0,-lift(im,t)); x=FN[im](c,t,t-T0[im]); c.restore(); return SURF.toarray(colorType=skia.kRGBA_8888_ColorType)[...,:3].astype(np.float32),x
+def _cred():                                     # the artist's own mark, carried over from the picture
+    K=Image.open(f'{HERE}/img/king.webp').convert('L').crop((22,1512,204,1604)); g=Image.new('RGBA',K.size,(255,236,205,0)); g.putalpha(K.point(lambda v:int(min(1,max(0,(v-105)/90))*235))); return g
+CRED=_cred() if KIMG is not None else None
 def ease(u): u=min(1,max(0,u)); return 1-(1-u)**3
 def alpha(im,a):
     if a>=1: return im
@@ -347,6 +359,7 @@ def frame(t):
     if k and u<1: b=paint(SC[k-1][1],t)[0]*(1-u)+b*u
     fr=Image.fromarray(np.clip(b*MUL,0,255).astype(np.uint8)).convert('RGBA')
     if ex: g=text(ex[1],F('Bold',120),G2,K2,12); fr.alpha_composite(alpha(g,ex[2]),(0,150))
+    if CRED and im=='s12' and t>KT: fr.alpha_composite(alpha(CRED,ss((t-KT)/.9)),(872,26))
     for t0,t1,L in TITLE:
         if t0<=t<t1: [fr.alpha_composite(alpha(g,q),(0,int(y+30*(1-q))-g.height//2)) for g,y,dl in L for q in [max(0,min(1,min(ease((t-t0-dl)/.45),(t1-t)/.3)))]]
     for a0,b0,g,sp in SUB:
