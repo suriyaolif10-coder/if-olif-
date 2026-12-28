@@ -88,7 +88,7 @@ SEA=[gx(*q) for q in((99.2,11.2),(99.75,12.0),(99.98,12.6),(100.05,13.1),(100.0,
 def s05(c,t,u):
     c.clear(skia.Color(214,176,116)); glow(c,540,480,900,(60,46,20),.6); r=random.Random(3)
     for i in range(60): c.drawCircle(r.random()*W,r.random()*H,r.uniform(20,120),P((150,104,56),.05,blur=20))
-    with cam(c,600,560,1+.022*u,1):
+    with cam(c,560,440,1+.018*u,1):
         c.drawPath(smooth(SEA),P((96,132,132),.75)); c.drawPath(smooth(SEA),P((92,52,30),1,stroke=5)); st.ra=0
         for i in range(16): x,y=300+150*(i%4)+40*(i//4%2),760+58*(i//4); c.drawPath(path([(x-16,y),('q',x-8,y-8+2*sin(t*2+i),x,y),('q',x+8,y+8,x+16,y)],False),P((60,96,100),.8,stroke=3)) if x<560 or y>880 else 0
         L=[gx(*GEO[k][:2]) for k in GEO]; p=skia.Path(); p.moveTo(*L[0])
@@ -103,7 +103,7 @@ def s05(c,t,u):
         if q<1: horse(c,ps.fX,ps.fY-8,.5,t*10,.9 if 0<q<1 else 0,t=t,rider=rider(t),flip=1 if tg.fX>-.2 else -1)
         else: wall(c,L[-1][0]-40,L[-1][0]+60,L[-1][1]-16,26,(92,40,30),16)
         k=t-AT['b2']
-        for i,(dl,x,y) in enumerate(((.3,215,800),(1.5,890,700),(2.7,830,480))):
+        for i,(dl,x,y) in enumerate(((.3,215,800),(1.5,890,640),(2.7,830,480))):
             a=ss((k-dl)/.5)
             if a>0:
                 c.save(); c.translate(x,y+20*(1-a)); c.scale(a,a)
@@ -254,7 +254,7 @@ def s11(c,t,u):
     [cloud(c,60+i*290+8*t,190+80*(i%3),460,C('3a1420','fff6e0'),.6,i) for i in range(5)]; birds(c,t,11,-260,300,C('1c0a1c','6a4a50'),105)
     for f,x,s in AYU: (chedi(c,x,700,s*.8,C('2a0c16','a07a78'),broken=1) if f is chedi and x>600 else f(c,x,700,s*.8,C('2a0c16','a07a78')))
     if d<.9: [flame(c,x,700,60*(1-d),130*(1-d),t+i,i*4) for i,x in enumerate((200,420,640,860))]
-    for i in range(6): c.drawPath(path([(-100,720+i*62),('q',300,700+i*62,560,722+i*62),('q',860,744+i*62,1200,716+i*62),(1200,1200),(-100,1200)]),P(mix(C('2a0c14','7aa04c'),C('14060c','3a6a34'),i/5))); grass(c,-40,1120,738+i*62,20+i*7,mix(C('2a0c14','93b858'),C('14060c','4a7c3a'),i/5),t,i,12+i*3)
+    for i in range(6): c.drawPath(path([(-100,720+i*62),('q',300,700+i*62,560,722+i*62),('q',860,744+i*62,1200,716+i*62),(1200,1500),(-100,1500)]),P(mix(C('2a0c14','7aa04c'),C('14060c','3a6a34'),i/5))); grass(c,-40,1120,738+i*62,20+i*7,mix(C('2a0c14','93b858'),C('14060c','4a7c3a'),i/5),t,i,12+i*3)
     light('fff0c0',.25+.4*(1-d),(1.2,-1.8))
     for i,(x,k,f) in enumerate(((180,'old',1),(300,'wom',1),(640,'sol',-1),(770,'wom',-1),(900,'sol3',-1),(1000,'old',-1))): a=ss((u-1.6-i*.25)/.8); fig(c,x,1000+(i%2)*16,1.18,dict(lean=8*(1-a),head=-10*a,aF=20+145*a+6*sin(t*4+i),eF=10,aB=10+145*a+6*sin(t*4+i+1),eB=10),k,f,t)
     grass(c,-40,1120,1086,70,C('0c0408','2a5230'),t,8,13); embers(c,t,int(70*(1-d))+1)
@@ -279,7 +279,8 @@ def s12(c,t,u):
             for i in range(5): w=(190-i*30); y=236-i*42; part(c,path([(540-w,y),(540-w*.72,y-32),(540+w*.72,y-32),(540+w,y)]),hx('f6ecd0')); part(c,path([(540-w,y),(540+w,y),(540+w-3,y+13),(540-w+3,y+13)]),GOLD); [part(c,skia.Path().addCircle(540-w+8+j*(2*w-16)/8,y+20+2*sin(t*3+j),4),GOLD,False) for j in range(9)]
             part(c,path([(380,860),(400,520),('q',420,360,540,300),('q',660,360,680,520),(700,860)]),hx('b8782c')); part(c,path([(414,850),(430,530),('q',450,400,540,350),('q',630,400,650,530),(666,850)]),RED)
             for i,w in enumerate((170,230,300,380)): part(c,path([(540-w,820+i*34),(540+w,820+i*34),(540+w+10,856+i*34),(540-w-10,856+i*34)]),mix(GOLD,BROWN,.15+.12*(i%2)))
-            fig(c,516,758,2.15,dict(lean=0,head=0,hF=88,kF=88,hB=78,kB=80,aF=34,eF=46,aB=24,eB=54),'king',1,t,itF=('sword',172),root=True)
+            part(c,path([(420,752),(640,752),(650,800),(640,822),(420,822),(410,800)]),hx('7a1c24')); part(c,path([(414,744),(646,744),(646,758),(414,758)]),GOLD)
+            fig(c,516,752,2.15,dict(lean=0,head=0,hF=88,kF=88,hB=78,kB=80,aF=34,eF=46,aB=24,eB=54),'king',1,t,itF=('sword',172),root=True)
             for i in range(8): f=1 if i<4 else -1; x=(60+i*92) if i<4 else (1020-(i-4)*92); b=4*max(0,sin(t*1.1+i*.5)); fig(c,x,1010+(i%2)*26,1.12,dict(lean=24+b,head=12,hF=96,kF=150,hB=84,kB=146,aF=86,eF=58,aB=80,eB=60),('sol','wom','sol2','old')[i%4],f,t)
         petals(c,t)
 def petals(c,t):
@@ -329,7 +330,7 @@ TITLE=[(EN['a4']+.15,T1['s03']-.1,[(text('พระเจ้าตาก',F('Bol
  (EN['d2']+.15,T1['s12']-.1,[(text('๒๘ ธันวาคม พ.ศ. ๒๓๑๐',F('Bold',84),G2,K2,11),905,0),(text('วันปราบดาภิเษก',F('SemiBold',54),(255,244,220),K2,8),1000,.2)])]
 VIG=np.clip(((np.mgrid[0:H,0:W][1]-540)/760)**2+((np.mgrid[0:H,0:W][0]-540)/760)**2-.25,0,1)[...,None].astype(np.float32)*.55; GR=np.clip((np.arange(H)-770)/220,0,1)[:,None,None].astype(np.float32)*.62
 _r=np.random.default_rng(2); import cv2; TEX=(1+cv2.GaussianBlur(_r.normal(0,1,(H,W)).astype(np.float32),(0,0),1.1)*.06+cv2.resize(_r.normal(0,1,(27,27)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC)*.022)[...,None]; MUL=TEX*(1-VIG)*(1-GR)
-LIFT=dict(s01=105,s02=50,s03=20,s04=60,s05=100,s06=125,s07=125,s08=70,s09=90,s10=105,s11=125,s12=95,s13=30)
+LIFT=dict(s01=105,s02=50,s03=20,s04=60,s05=78,s06=125,s07=125,s08=70,s09=90,s10=105,s11=125,s12=95,s13=30)
 def lift(im,t):                                  # keep the action above the subtitles
     if im=='s07' and AT['t1']-.45<=t<AT['b6']-.35: return 90
     if im=='s12' and t>=AT['d2']-.4: return 110
