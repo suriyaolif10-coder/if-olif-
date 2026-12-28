@@ -15,6 +15,6 @@ b=S.toarray(colorType=skia.kRGBA_8888_ColorType)[...,:3].astype(np.float32); d=n
 tx=np.tile(r.TEX,(1,2,1))[:H,:W]; im=Image.fromarray(np.clip(b*tx,0,255).astype(np.uint8)).convert('RGBA'); CX=1085
 def put(t,f,col,y,sw):
     for g,dy in((r.text(t,f,(20,4,6),(20,4,6),sw+4).filter(ImageFilter.GaussianBlur(8)),7),(r.text(t,f,col,(58,12,16),sw),0)): im.alpha_composite(g,(CX-540,y-g.height//2+dy))
-put('พระเจ้าตาก',r.F('Bold',150),(250,204,92),325,13); put('ทุบหม้อข้าว กู้แผ่นดิน',r.F('Bold',70),(255,250,236),468,9); put('๒๘ ธันวาคม วันสมเด็จพระเจ้าตากสินมหาราช',r.F('SemiBold',34),(255,222,150),555,6)
+put('พระเจ้าตาก',r.F('Bold',150),(250,204,92),205,13); put('ทุบหม้อข้าว กู้แผ่นดิน',r.F('Bold',70),(255,250,236),353,9); put('๒๘ ธันวาคม วันสมเด็จพระเจ้าตากสินมหาราช',r.F('SemiBold',34),(255,222,150),444,6)
 L=Image.open(f'{r.HERE}/../garuda/img/logo.jpg').convert('RGB'); s=L.width/1200; L=L.crop([int(v*s) for v in (105,290,1115,606)]); L=L.resize((250,int(250*L.height/L.width)),Image.LANCZOS)
-k=Image.new('L',(L.width*4,L.height*4)); ImageDraw.Draw(k).rounded_rectangle((0,0,k.width-1,k.height-1),56,fill=255); im.paste(L,(CX-125,105),k.resize(L.size,Image.LANCZOS)); im.convert('RGB').save(f'{r.HERE}/cover_fb.jpg',quality=95)
+k=Image.new('L',(L.width*4,L.height*4)); ImageDraw.Draw(k).rounded_rectangle((0,0,k.width-1,k.height-1),56,fill=255); im.paste(L,(CX-125,540),k.resize(L.size,Image.LANCZOS)); im.convert('RGB').save(f'{r.HERE}/cover_fb.jpg',quality=95)
